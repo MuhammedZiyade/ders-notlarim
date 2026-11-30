@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Muhammed Ziyade | Bilgisayar Bilimleri Ders Notları Arşivi</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- PDF.js for Real PDF Canvas Rendering (No Download Toolbar) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              dark: '#060913',
+              card: '#0d1326',
+              border: '#1e293b',
+              accent: '#38bdf8',
+              purple: '#818cf8',
+              emerald: '#10b981',
+              danger: '#ef4444'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'scanline': 'scanline 8s linear infinite',
+            'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            scanline: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(100vh)' }
+            },
+            shake: {
+              '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+              '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+              '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+              '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Anti-Selection & Anti-Copy */
+    * {
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    body {
+      background-color: #060913;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Anti-Print Protection */
+    @media print {
+      html, body {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-panel {
+      background: rgba(13, 19, 38, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(17, 25, 48, 0.85) 0%, rgba(10, 15, 30, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.2), 0 0 20px rgba(129, 140, 248, 0.1);
+    }
+
+    /* Dynamic Diagonal Watermark Overlay */
+    .watermark-grid {
+      position: absolute;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-content: space-around;
+      transform: rotate(-28deg);
+      opacity: 0.13;
+    }
+
+    .watermark-item {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      color: #38bdf8;
+      padding: 36px 48px;
+      white-space: nowrap;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Security Breach Blur Effect */
+    body.security-locked #app-root {
+      filter: blur(22px) brightness(0.25);
+      pointer-events: none;
+      transform: scale(0.98);
+      transition: all 0.2s ease;
+    }
+
+    /* Canvas Background */
+    #neural-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-transparent">
+
+  <!-- Animated Particle Network Background -->
+  <canvas id="neural-bg"></canvas>
+
+  <!-- SECURITY BREACH / F12 WARNING MODAL OVERLAY -->
+  <div id="security-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 backdrop-blur-xl p-4">
+    <div id="security-box" class="relative max-w-lg w-full rounded-2xl border-2 border-red-500/80 bg-[#0c0508] p-8 text-center shadow-[0_0_80px_rgba(239,68,68,0.45)] overflow-hidden">
+      <!-- Scanning Danger Line -->
+      <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent animate-pulse"></div>
+      
+      <div class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-red-500/15 border border-red-500/40 text-red-500 shadow-[0_0_30px_rgba(239,68,68,0.3)]">
+        <i data-lucide="shield-alert" class="h-10 w-10 animate-bounce"></i>
+      </div>
+
+      <div class="inline-flex items-center gap-2 rounded-full bg-red-500/10 border border-red-500/30 px-3 py-1 text-xs font-mono font-bold text-red-400 mb-3">
+        <span class="h-2 w-2 rounded-full bg-red-500 animate-ping"></span>
+        GÜVENLİK İHLALİ ALGILANDI • KOD: #MZ-SEC-403
+      </div>
+
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+        Yetkisiz Erişim & Geliştirici Aracı Engellendi!
+      </h2>
+
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+        Bu platformdaki tüm ders notları <span class="text-sky-400 font-semibold">Muhammed Ziyade</span> tarafından hazırlanmış ve şifrelenmiştir. Kaynak kodunu inceleme (<span class="font-mono text-red-400">F12 / Inspect</span>), indirme veya kopyalama girişimleri güvenlik sistemi tarafından engellenmiştir.
+      </p>
+
+      <div class="rounded-xl bg-red-950/40 border border-red-500/20 p-3.5 mb-6 text-left font-mono text-xs text-red-300 space-y-1">
+        <div class="flex justify-between">
+          <span>Eylem Türü:</span>
+          <span id="breach-reason" class="font-bold text-white">Geliştirici Konsolu / Kısayol Müdahalesi</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Oturum Kimliği:</span>
+          <span id="breach-session" class="text-sky-400">MZ-8942-TR</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Durum:</span>
+          <span class="text-amber-400">İçerik Koruması Aktif • İzleniyor</span>
+        </div>
+      </div>
+
+      <button onclick="dismissSecurityModal()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="lock" class="h-4 w-4"></i>
+        Anladım, Güvenli Okuma Moduna Dön
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <div id="app-root" class="min-h-screen flex flex-col transition-all duration-300">
+    
+    <!-- Top Security & Identity Ticker -->
+    <div class="bg-gradient-to-r from-sky-950/90 via-indigo-950/90 to-sky-950/90 border-b border-sky-500/20 py-2 px-4 text-xs font-mono text-sky-300">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>DRM KORUMALI AKADEMİK ARŞİV</span>
+          <span class="hidden sm:inline text-slate-500">|</span>
+          <span class="hidden sm:inline text-slate-300">İndirme, Kopyalama ve Kaynak İnceleme Kilitli</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-slate-400">Oturum: <strong id="header-session-id" class="text-sky-400">MZ-2026</strong></span>
+          <span id="live-clock" class="text-emerald-400 font-semibold">--:--:--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        
+        <!-- Brand / Owner Signature -->
+        <div class="flex items-center gap-3.5">
+          <div class="relative flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-display font-bold text-xl shadow-lg shadow-sky-500/25">
+            MZ
+            <span class="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[10px] ring-2 ring-[#060913]" title="Doğrulanmış Yazar">
+              ✓
+            </span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-display text-xl sm:text-2xl font-bold bg-gradient-to-r from-white via-sky-200 to-indigo-300 bg-clip-text text-transparent tracking-tight">
+                Muhammed Ziyade
+              </h1>
+              <span class="hidden md:inline-flex items-center gap-1 rounded-md bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[11px] font-mono font-medium text-sky-300">
+                <i data-lucide="terminal" class="h-3 w-3"></i> Bilgisayar Bilimleri
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">Orijinal El Yazısı & Dijital Ders Notları Portalı</p>
+          </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Upload Own PDF Button for Live Testing -->
+          <label class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 text-xs font-medium text-slate-200 transition-all cursor-pointer group" title="Kendi PDF dosyanı korumalı görüntüleyicide test et">
+            <i data-lucide="file-up" class="h-4 w-4 text-sky-400 group-hover:scale-110 transition-transform"></i>
+            <span>Kendi PDF'ini Korumalı Aç</span>
+            <input type="file" id="custom-pdf-input" accept="application/pdf" class="hidden" />
+          </label>
+
+          <!-- Shield Status Pill -->
+          <button onclick="triggerSecurityModal('Manuel Güvenlik Kalkanı Testi (F12 Simülasyonu)')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-xs font-mono font-medium text-emerald-300 transition-all cursor-pointer" title="Kalkan aktif - Test etmek için tıkla">
+            <i data-lucide="shield-check" class="h-4 w-4 text-emerald-400"></i>
+            <span class="hidden md:inline">Kalkan Aktif</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-10 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-sky-500/20 shadow-2xl">
+        <!-- Decorative Glows -->
+        <div class="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 rounded-full bg-sky-500/10 border border-sky-500/25 px-3.5 py-1.5 text-xs font-medium text-sky-300 mb-4">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5 text-sky-400"></i>
+              <span>Özel Paylaşım Ağı • Yalnızca Görüntüleme İzni</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-4">
+              Matematik & Fizik <br class="hidden sm:inline" />
+              <span class="bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                Özel Ders Notları Arşivi
+              </span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Sınavlara hazırlanan sınıf arkadaşlarım için özenle hazırladığım ders notlarına buradan kesintisiz erişebilirsiniz. Emeğin korunması amacıyla <strong class="text-white">PDF indirme, yazdırma ve kopyalama</strong> devre dışı bırakılmıştır; tüm sayfalar canlı <span class="text-sky-400 font-mono">Muhammed Ziyade</span> filigranı ile korunmaktadır.
+            </p>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-md">
+              <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+                <div id="stat-total-notes" class="font-display text-2xl font-bold text-white">4</div>
+                <div class="text-xs text-slate-400">Aktif Fasikül</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+                <div id="stat-total-pages" class="font-display text-2xl font-bold text-sky-400">30</div>
+                <div class="text-xs text-slate-400">Toplam Sayfa</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+                <div class="font-display text-2xl font-bold text-emerald-400">%100</div>
+                <div class="text-xs text-slate-400">Filigran Korumalı</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Security Badge Card -->
+          <div class="lg:w-80 rounded-2xl bg-[#070b19]/90 border border-sky-500/25 p-5 shadow-xl animate-float">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5 mb-4">
+              <span class="text-xs font-mono text-slate-400">TELİF & KORUMA SERTİFİKASI</span>
+              <i data-lucide="fingerprint" class="h-5 w-5 text-sky-400"></i>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Not Sahibi:</span>
+                <span class="font-semibold text-white">Muhammed Ziyade</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Bölüm:</span>
+                <span class="text-sky-300 font-medium">Bilgisayar Bilimleri</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">PDF İndirme:</span>
+                <span class="inline-flex items-center gap-1 text-red-400 font-mono font-bold">
+                  <i data-lucide="x-circle" class="h-3.5 w-3.5"></i> ENGELLİ
+                </span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">F12 / Sağ Tık:</span>
+                <span class="inline-flex items-center gap-1 text-amber-400 font-mono font-bold">
+                  <i data-lucide="alert-triangle" class="h-3.5 w-3.5"></i> UYARI AKTİF
+                </span>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-[11px] font-mono text-center text-slate-500">
+              Dinamik Canvas İşleme Motoru v2.6
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-8">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        
+        <!-- Category Tabs -->
+        <div class="inline-flex p-1.5 rounded-2xl glass-panel border border-white/10 self-start">
+          <button onclick="filterCategory('all')" id="tab-all" class="category-tab active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-lg shadow-sky-500/25">
+            Tüm Notlar (<span id="count-all">4</span>)
+          </button>
+          <button onclick="filterCategory('matematik')" id="tab-matematik" class="category-tab px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer flex items-center gap-2">
+            <i data-lucide="sigma" class="h-4 w-4 text-sky-400"></i>
+            Matematik Notları (<span id="count-mat">2</span>)
+          </button>
+          <button onclick="filterCategory('fizik')" id="tab-fizik" class="category-tab px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer flex items-center gap-2">
+            <i data-lucide="atom" class="h-4 w-4 text-purple-400"></i>
+            Fizik Notları (<span id="count-fiz">2</span>)
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"></i>
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="handleSearch(this.value)"
+            placeholder="Konu, ders veya formül ara..." 
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl glass-panel border border-white/10 focus:border-sky-500/50 focus:outline-none text-sm text-white placeholder-slate-400 transition-all"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Notes Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 pb-16">
+      <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards will be dynamically injected here -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden text-center py-16 glass-panel rounded-3xl border border-white/10">
+        <i data-lucide="search-x" class="h-12 w-12 text-slate-500 mx-auto mb-3"></i>
+        <h3 class="text-lg font-display font-bold text-white mb-1">Aradığınız kriterde not bulunamadı</h3>
+        <p class="text-sm text-slate-400">Farklı bir anahtar kelime deneyebilir veya tüm kategorileri seçebilirsiniz.</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#04060e]/90 py-8 px-4 sm:px-6 lg:px-8 mt-auto">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-white text-sm">Muhammed Ziyade</span>
+          <span>•</span>
+          <span>Bilgisayar Bilimleri Ders Notları Platformu</span>
+        </div>
+        <div class="text-center sm:text-right">
+          © 2026 Muhammed Ziyade. Tüm hakları saklıdır. İzinsiz çoğaltılamaz ve dağıtılamaz.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SECURE PROTECTED PDF VIEWER MODAL -->
+  <div id="viewer-modal" class="fixed inset-0 z-50 hidden flex-col bg-[#040711]/95 backdrop-blur-2xl">
+    
+    <!-- Viewer Top Control Bar (NO DOWNLOAD / NO PRINT BUTTONS) -->
+    <div class="h-16 border-b border-white/10 bg-[#080d1d] px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="closeViewer()" class="p-2 rounded-xl bg-white/5 hover:bg-red-500/20 text-slate-300 hover:text-red-400 border border-white/10 transition-colors cursor-pointer" title="Okuyucuyu Kapat (ESC)">
+          <i data-lucide="arrow-left" class="h-5 w-5"></i>
+        </button>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span id="viewer-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-sky-500/20 text-sky-300 border border-sky-500/30">MATEMATİK</span>
+            <h3 id="viewer-title" class="font-display font-bold text-white text-sm sm:text-base truncate">Süreklilik</h3>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Hazırlayan: <span class="text-sky-400 font-semibold">Muhammed Ziyade</span> • Salt Okunur Korumalı Akış</p>
+        </div>
+      </div>
+
+      <!-- Zoom & Page Navigation -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1">
+          <button onclick="changeZoom(-0.15)" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer" title="Uzaklaştır">
+            <i data-lucide="zoom-out" class="h-4 w-4"></i>
+          </button>
+          <span id="zoom-level" class="px-2 text-xs font-mono text-slate-300">100%</span>
+          <button onclick="changeZoom(0.15)" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer" title="Yakınlaştır">
+            <i data-lucide="zoom-in" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl px-2.5 py-1.5 text-xs font-mono">
+          <button onclick="prevPage()" id="btn-prev-page" class="p-1 rounded hover:bg-white/10 text-slate-300 disabled:opacity-30 cursor-pointer">
+            <i data-lucide="chevron-left" class="h-4 w-4"></i>
+          </button>
+          <span class="text-slate-300">
+            Sayfa <strong id="current-page-num" class="text-white">1</strong> / <span id="total-page-num">1</span>
+          </span>
+          <button onclick="nextPage()" id="btn-next-page" class="p-1 rounded hover:bg-white/10 text-slate-300 disabled:opacity-30 cursor-pointer">
+            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <button onclick="closeViewer()" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-semibold text-red-300 transition-colors cursor-pointer">
+          Kapat
+        </button>
+      </div>
+    </div>
+
+    <!-- Viewer Body (Protected Canvas & Watermarked Document Container) -->
+    <div id="viewer-scroll-area" class="flex-1 overflow-auto relative flex justify-center p-4 sm:p-8 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px]">
+      
+      <!-- Document Sheet Wrapper -->
+      <div id="protected-sheet" class="relative bg-[#0f172a] border border-sky-500/30 rounded-xl shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden transition-transform duration-200 origin-top max-w-4xl w-full h-fit">
+        
+        <!-- Dynamic Anti-Theft Watermark Layer -->
+        <div id="dynamic-watermark-layer" class="watermark-grid"></div>
+
+        <!-- Invisible Interaction Shield over PDF Canvas (Blocks Dragging / Saving Canvas Image) -->
+        <div class="absolute inset-0 z-30 bg-transparent" oncontextmenu="return false;" ondragstart="return false;"></div>
+
+        <!-- Mode A: Real PDF Canvas Renderer -->
+        <div id="pdf-canvas-container" class="hidden relative z-10 flex flex-col items-center bg-white">
+          <canvas id="the-pdf-canvas" class="max-w-full h-auto block"></canvas>
+        </div>
+
+        <!-- Mode B: Rich Structured Lecture Note Sheet (Fallback if local PDF file is not yet placed in /notlar folder) -->
+        <div id="built-in-note-container" class="relative z-10 p-6 sm:p-12 text-slate-100 min-h-[780px] flex flex-col justify-between bg-gradient-to-b from-[#0f172a] to-[#090e1c]">
+          <!-- Sheet Header -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-sky-500/30 pb-5 mb-8">
+              <div>
+                <div class="text-xs font-mono text-sky-400 uppercase tracking-widest mb-1" id="sheet-course-code">MAT-101 • DERS NOTU</div>
+                <h2 id="sheet-heading" class="font-display text-2xl sm:text-3xl font-bold text-white">Konu Başlığı</h2>
+              </div>
+              <div class="text-right">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-xs font-semibold text-sky-300">
+                  <i data-lucide="pen-tool" class="h-3.5 w-3.5"></i>
+                  Muhammed Ziyade
+                </div>
+                <div class="text-[11px] font-mono text-slate-400 mt-1">Bilgisayar Bilimleri • Orijinal Not</div>
+              </div>
+            </div>
+
+            <!-- Dynamic Lecture Page Content -->
+            <div id="sheet-body" class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-200">
+              <!-- Content injected via JS -->
+            </div>
+          </div>
+
+          <!-- Sheet Footer -->
+          <div class="mt-12 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+            <span>© Muhammed Ziyade — Başkasına devredilemez / kaynak gösterilmeden paylaşılamaz</span>
+            <span id="sheet-footer-page" class="text-sky-400 font-bold">Sayfa 1 / 5</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SESSION & INITIALIZATION
+    // =========================================================================
+    const SESSION_ID = 'MZ-' + Math.floor(1000 + Math.random() * 9000) + '-CS';
+    document.getElementById('header-session-id').textContent = SESSION_ID;
+    document.getElementById('breach-session').textContent = SESSION_ID;
+
+    // Initialize PDF.js Worker
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Live Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = now.toLocaleTimeString('tr-TR');
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // =========================================================================
+    // 2. F12, DEVTOOLS & ANTI-DOWNLOAD SECURITY SHIELD
+    // =========================================================================
+    const securityModal = document.getElementById('security-modal');
+    const securityBox = document.getElementById('security-box');
+    const breachReason = document.getElementById('breach-reason');
+    let isSecurityModalOpen = false;
+
+    function triggerSecurityModal(reasonText) {
+      breachReason.textContent = reasonText;
+      document.body.classList.add('security-locked');
+      securityModal.classList.remove('hidden');
+      securityModal.classList.add('flex');
+      
+      // Trigger shake animation
+      securityBox.classList.remove('animate-shake');
+      void securityBox.offsetWidth;
+      securityBox.classList.add('animate-shake');
+      isSecurityModalOpen = true;
+    }
+
+    function dismissSecurityModal() {
+      document.body.classList.remove('security-locked');
+      securityModal.classList.add('hidden');
+      securityModal.classList.remove('flex');
+      isSecurityModalOpen = false;
+    }
+
+    // Block Right-Click Context Menu
+    document.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      triggerSecurityModal('Sağ Tık (Context Menu) Koruması');
+      return false;
+    });
+
+    // Block Keyboard Shortcuts (F12, Ctrl+Shift+I/J/C, Ctrl+U, Ctrl+S, Ctrl+P)
+    document.addEventListener('keydown', function (e) {
+      // F12
+      if (e.key === 'F12' || e.keyCode === 123) {
+        e.preventDefault();
+        triggerSecurityModal('F12 Geliştirici Araçları Tuşu Engellendi');
+        return false;
+      }
+
+      // Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+Shift+C (Windows/Linux) or Cmd+Option+I/J/C (Mac)
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
+        e.preventDefault();
+        triggerSecurityModal('Öğeyi Denetle / Konsol Kısayolu Engellendi');
+        return false;
+      }
+
+      // Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && ['U', 'u'].includes(e.key)) {
+        e.preventDefault();
+        triggerSecurityModal('Sayfa Kaynağını Görüntüleme (Ctrl+U) Engellendi');
+        return false;
+      }
+
+      // Ctrl+S (Save Page / PDF)
+      if ((e.ctrlKey || e.metaKey) && ['S', 's'].includes(e.key)) {
+        e.preventDefault();
+        triggerSecurityModal('Dosya İndirme / Kaydetme (Ctrl+S) Engellendi');
+        return false;
+      }
+
+      // Ctrl+P (Print / Save as PDF)
+      if ((e.ctrlKey || e.metaKey) && ['P', 'p'].includes(e.key)) {
+        e.preventDefault();
+        triggerSecurityModal('Yazdırma ve PDF Olarak Kaydetme (Ctrl+P) Engellendi');
+        return false;
+      }
+
+      // ESC to close viewer
+      if (e.key === 'Escape' && !isSecurityModalOpen) {
+        closeViewer();
+      }
+    });
+
+    // DevTools Window Dimension / Debugger Heuristic Detector
+    let devtoolsTriggered = false;
+    setInterval(() => {
+      const widthThreshold = window.outerWidth - window.innerWidth > 170;
+      const heightThreshold = window.outerHeight - window.innerHeight > 170;
+      if ((widthThreshold || heightThreshold) && !devtoolsTriggered && !isSecurityModalOpen) {
+        devtoolsTriggered = true;
+        triggerSecurityModal('Tarayıcı Geliştirici Paneli (Docked DevTools) Algılandı');
+      } else if (!widthThreshold && !heightThreshold) {
+        devtoolsTriggered = false;
+      }
+    }, 1000);
+
+    // =========================================================================
+    // 3. LECTURE NOTES DATABASE (MUHAMMED ZİYADE — CAMSCANNER PDF ENTEGRASYONU)
+    // =========================================================================
+    // Not: "notlar/" klasörüne koyduğun PDF'ler otomatik olarak yüklenir.
+    // Dosya henüz klasörde yoksa aşağıdaki gerçek not özetlerin yedek olarak gösterilir.
+    const NOTES_DATA = [
+      {
+        id: 'mat-101',
+        code: 'MAT-101',
+        category: 'matematik',
+        title: 'Süreklilik',
+        subtitle: 'İç ve Uç Noktalarda Süreklilik, Max-Min ve Ara Değer Teoremleri',
+        pages: 5,
+        date: 'Kasım 2026',
+        pdfUrl: 'notlar/sureklilik.pdf', // CamScanner ile taranmış 5 sayfalık PDF dosyan
+        topics: ['İç & Uç Nokta Sürekliliği', 'Sağ-Sol Süreklilik', 'Max-Min Teoremi', 'Ara Değer Teoremi'],
+        fallbackContent: [
+          {
+            heading: '1. İç ve Uç Noktalarda Süreklilik Tanımı',
+            body: `
+              <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/25 mb-4">
+                <div class="text-xs font-mono text-sky-400 mb-1">TANIM • İÇ NOKTADA SÜREKLİLİK</div>
+                <p class="text-white font-medium">Bir <em>f</em> fonksiyonunun tanım kümesinin bir <em>c</em> iç noktasında <strong>lim<sub>x→c</sub> f(x) = f(c)</strong> eşitliği sağlanıyorsa <em>f</em> fonksiyonu <em>c</em> noktasında süreklidir. Grafikte (c, f(c)) noktasında kopma veya sıçrama bulunmaz.</p>
+              </div>
+              <ul class="list-disc pl-5 space-y-2 text-slate-300">
+                <li><strong>Sağ ve Sol Süreklilik:</strong> lim<sub>x→c⁺</sub> f(x) = f(c) ise sağdan sürekli, lim<sub>x→c⁻</sub> f(x) = f(c) ise soldan süreklidir.</li>
+                <li><strong>Heaviside Fonksiyonu H(x):</strong> x &lt; 0 için 0, x ≥ 0 için 1 değerini alır; x = 0 noktasında sağdan süreklidir fakat sürekli değildir.</li>
+                <li><strong>Uç Noktalar:</strong> f(x) = √(4 - x²) fonksiyonu [-2, 2] kapalı aralığında uç noktalarda da sürekli olduğundan tanım kümesi üzerinde sürekli bir fonksiyondur.</li>
+              </ul>
+            `
+          },
+          {
+            heading: '2. Max-Min ve Ara Değer Teoremleri (Sınav Sorusu Dahil)',
+            body: `
+              <div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/25 mb-4">
+                <div class="text-xs font-mono text-indigo-400 mb-1">TEOREMLER • KAPALI SONLU [a, b] ARALIĞI</div>
+                <p class="text-slate-200">Kapalı ve sonlu [a, b] aralığında sürekli bir <em>f</em> fonksiyonu mutlaka bir en küçük <em>f(p)</em> ve en büyük <em>f(q)</em> değerine ulaşır (sınırlıdır). Ayrıca f(a)·f(b) &lt; 0 ise (a, b) aralığında en az bir <strong>f(c) = 0</strong> kökü vardır.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs sm:text-sm space-y-2">
+                <div class="text-emerald-400 font-bold">Sınav Sorusu Çözümü: x³ - x - 1 = 0 denkleminin [1, 2] aralığında kökü olduğunu gösteriniz.</div>
+                <div>f(1) = 1³ - 1 - 1 = -1 &lt; 0</div>
+                <div>f(2) = 2³ - 2 - 1 = 5 &gt; 0</div>
+                <div class="text-sky-300">f(1)·f(2) &lt; 0 ve f polinomu [1, 2] aralığında sürekli olduğundan Ara Değer Teoremi gereği [1, 2] aralığında kökü vardır.</div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'mat-102',
+        code: 'MAT-102',
+        category: 'matematik',
+        title: 'Türev',
+        subtitle: 'Limit Tanımıyla Türev, Teğet-Normal Doğruları, İspatlar ve Kurallar',
+        pages: 9,
+        date: 'Kasım 2026',
+        pdfUrl: 'notlar/turev.pdf', // CamScanner ile taranmış 9 sayfalık PDF dosyan
+        topics: ['Limit ile Türev Tanımı', 'Teğet & Normal Denklemi', 'Trigonometrik İspatlar', 'Çarpım & Bölüm Kuralı'],
+        fallbackContent: [
+          {
+            heading: '1. Anlık Hız ve Limit Tanımıyla Türev',
+            body: `
+              <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/25 mb-4">
+                <div class="text-xs font-mono text-sky-400 mb-1">TÜREVİN LİMİT TANIMI</div>
+                <p class="font-mono text-white text-sm sm:text-base">f'(x₀) = lim<sub>h→0</sub> [ f(x₀ + h) - f(x₀) ] / h</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs sm:text-sm space-y-2">
+                <div class="text-emerald-400 font-bold">Örnek: y = x² parabolünün (2, 4) noktasındaki teğet denklemi</div>
+                <div>m = lim<sub>h→0</sub> [ (2 + h)² - 4 ] / h = lim<sub>h→0</sub> (4 + h) = 4</div>
+                <div>Teğet: y - 4 = 4(x - 2) ⇒ y = 4x - 4</div>
+              </div>
+            `
+          },
+          {
+            heading: '2. Önemli Teorem ve Sınav İspatları',
+            body: `
+              <ul class="list-disc pl-5 space-y-2 text-slate-300">
+                <li><strong>Süreklilik İlişkisi:</strong> Bir fonksiyon türevli olduğu her noktada süreklidir; ancak tersi doğru değildir (Örn: f(x) = |x|, x = 0 noktasında süreklidir ama sağ ve sol türevleri farklı olduğu için türevsizdir).</li>
+                <li><strong>Trigonometrik Türev İspatları:</strong> (sin x)' = cos x, (cos x)' = -sin x ve bölüm kuralıyla (tan x)' = sec²x = 1 + tan²x.</li>
+                <li><strong>Temel Kurallar:</strong> [f(x)·g(x)]' = f'(x)g(x) + f(x)g'(x), (eˣ)' = eˣ, (ln x)' = 1/x, (aˣ)' = aˣ·ln a.</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: 'fiz-101',
+        code: 'FİZ-101',
+        category: 'fizik',
+        title: '2 Boyutlu Hareket',
+        subtitle: 'Düzgün Dairesel Hareket, Merkezcil İvme ve Göreli Hareket',
+        pages: 4,
+        date: 'Kasım 2026',
+        pdfUrl: 'notlar/2-boyutlu-hareket.pdf', // CamScanner ile taranmış 4 sayfalık PDF dosyan
+        topics: ['Düzgün Dairesel Hareket', 'Merkezcil İvme', 'Periyot & Frekans', 'Göreli Hareket'],
+        fallbackContent: [
+          {
+            heading: '1. Düzgün Dairesel Hareket ve Merkezcil İvme',
+            body: `
+              <div class="p-4 rounded-xl bg-purple-500/10 border border-purple-500/25 mb-4">
+                <div class="text-xs font-mono text-purple-400 mb-1">TEMEL BAĞINTILAR</div>
+                <p class="font-mono text-white text-sm sm:text-base">v = (2πr) / T &nbsp;&nbsp;|&nbsp;&nbsp; a<sub>merkezcil</sub> = v² / r = (4π²r) / T²</p>
+              </div>
+              <ul class="list-disc pl-5 space-y-2 text-slate-300">
+                <li><strong>Periyot (T):</strong> Bir tam devir için geçen süredir.</li>
+                <li><strong>Frekans (f):</strong> Birim zamandaki devir/titreşim sayısıdır (T · f = 1).</li>
+                <li><strong>Hız Vektörü:</strong> Yörüngeye her an teğettir; merkezcil ivme vektörü ise daima çemberin merkezine yöneliktir.</li>
+              </ul>
+            `
+          },
+          {
+            heading: '2. Göreli Hareket Denklemleri',
+            body: `
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs sm:text-sm space-y-2">
+                <div class="text-sky-300">Konum ve Hız Dönüşümü: r⃗ = r⃗' + u⃗·t &nbsp;⇒&nbsp; v⃗ = v⃗' + u⃗</div>
+                <div>Sabit hızla hareket eden referans sistemlerinde ivmeler eşittir (a⃗ = a⃗'). Nehir/kayık problemlerinde bileşke hız vektörel toplamla hesaplanır.</div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'fiz-102',
+        code: 'FİZ-102',
+        category: 'fizik',
+        title: 'Newton Yasaları',
+        subtitle: 'Eylemsizlik, F = m·a, Etki-Tepki, Sürtünme ve Eğik Düzlem Uygulamaları',
+        pages: 12,
+        date: 'Kasım 2026',
+        pdfUrl: 'notlar/newton-yasalari.pdf', // CamScanner ile taranmış 12 sayfalık PDF dosyan
+        topics: ['Newton Hareket Yasaları', 'Serbest Cisim Diyagramı', 'Statik & Kinetik Sürtünme', 'Eğik Düzlem & Makara'],
+        fallbackContent: [
+          {
+            heading: '1. Newton’un Üç Hareket Yasası',
+            body: `
+              <div class="p-4 rounded-xl bg-purple-500/10 border border-purple-500/25 mb-4">
+                <div class="text-xs font-mono text-purple-400 mb-1">DİNAMİĞİN TEMEL PRENSİPLERİ</div>
+                <p class="font-mono text-white text-sm sm:text-base">1. F⃗<sub>net</sub> = 0 ⇒ v⃗ = sabit &nbsp;|&nbsp; 2. F⃗<sub>net</sub> = m·a⃗ &nbsp;|&nbsp; 3. F⃗<sub>12</sub> = -F⃗<sub>21</sub></p>
+              </div>
+              <ul class="list-disc pl-5 space-y-2 text-slate-300">
+                <li><strong>Normal Kuvvet (N):</strong> Her zaman yüzeye diktir ve her zaman mg'ye eşit değildir (Eğik düzlemde N = mg·cosθ, düşey kuvvet varsa N + F<sub>y</sub> = mg).</li>
+                <li><strong>Sürtünme Kuvveti:</strong> f<sub>s</sub> = μ·N formülü ile hesaplanır; hareket yönüne daima zıttır.</li>
+              </ul>
+            `
+          },
+          {
+            heading: '2. Serbest Cisim Diyagramı ve Bağlı Sistemler',
+            body: `
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs sm:text-sm space-y-2">
+                <div class="text-emerald-400 font-bold">Atwood Makinesi & Eğik Düzlem Çözüm Stratejisi:</div>
+                <div>1. Her kütle için serbest cisim diyagramını (N, mg, T, f<sub>s</sub>) ayrı ayrı çiz.</div>
+                <div>2. Hareket ekseni boyunca F<sub>net</sub> = m·a denklemlerini yazıp taraf tarafa toplayarak ipteki gerilme (T) ve sistem ivmesini (a) bul.</div>
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. GRID RENDERING, SEARCH & FILTERING
+    // =========================================================================
+    let currentCategory = 'all';
+    let currentSearch = '';
+
+    function updateDashboardCounts() {
+      const matCount = NOTES_DATA.filter(n => n.category === 'matematik').length;
+      const fizCount = NOTES_DATA.filter(n => n.category === 'fizik').length;
+      const totalPages = NOTES_DATA.reduce((sum, n) => sum + n.pages, 0);
+
+      document.getElementById('stat-total-notes').textContent = NOTES_DATA.length;
+      document.getElementById('stat-total-pages').textContent = totalPages;
+      document.getElementById('count-all').textContent = NOTES_DATA.length;
+      document.getElementById('count-mat').textContent = matCount;
+      document.getElementById('count-fiz').textContent = fizCount;
+    }
+
+    function renderNotes() {
+      const grid = document.getElementById('notes-grid');
+      const emptyState = document.getElementById('empty-state');
+      grid.innerHTML = '';
+
+      const filtered = NOTES_DATA.filter(note => {
+        const matchesCategory = currentCategory === 'all' || note.category === currentCategory;
+        const q = currentSearch.toLowerCase().trim();
+        const matchesSearch = !q || 
+          note.title.toLowerCase().includes(q) || 
+          note.subtitle.toLowerCase().includes(q) || 
+          note.code.toLowerCase().includes(q) ||
+          note.topics.some(t => t.toLowerCase().includes(q));
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      filtered.forEach(note => {
+        const isMath = note.category === 'matematik';
+        const badgeColor = isMath 
+          ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' 
+          : 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+        const iconName = isMath ? 'sigma' : 'atom';
+        const accentGradient = isMath 
+          ? 'from-sky-500 to-blue-600 shadow-sky-500/20' 
+          : 'from-purple-500 to-indigo-600 shadow-purple-500/20';
+
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group';
+        card.innerHTML = `
+          <div>
+            <!-- Card Top Metadata -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border ${badgeColor}">
+                <i data-lucide="${iconName}" class="h-3.5 w-3.5"></i>
+                ${isMath ? 'Matematik' : 'Fizik'} • ${note.code}
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs font-mono text-slate-400">
+                <i data-lucide="file-text" class="h-3.5 w-3.5 text-slate-500"></i>
+                ${note.pages} Sayfa
+              </span>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-sky-300 transition-colors mb-1.5">
+              ${note.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mb-5 line-clamp-2">
+              ${note.subtitle}
+            </p>
+
+            <!-- Topic Tags -->
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              ${note.topics.map(t => `
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[11px] text-slate-300">
+                  ${t}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Card Footer & Protected Open Action -->
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
+              <i data-lucide="lock" class="h-3.5 w-3.5 text-emerald-400"></i>
+              <span>Muhammed Ziyade</span>
+            </div>
+
+            <button onclick="openNoteViewer('${note.id}')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r ${accentGradient} hover:brightness-110 text-white text-xs font-semibold shadow-lg transition-all active:scale-95 cursor-pointer">
+              <i data-lucide="eye" class="h-4 w-4"></i>
+              <span>PDF'i Görüntüle</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Add "More Notes Coming Soon" Card when not searching
+      if (!currentSearch.trim()) {
+        const comingSoonCard = document.createElement('div');
+        comingSoonCard.className = 'rounded-2xl p-6 flex flex-col items-center justify-center text-center border border-dashed border-sky-500/25 bg-white/[0.015] min-h-[270px]';
+        comingSoonCard.innerHTML = `
+          <div class="h-12 w-12 rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 mb-3">
+            <i data-lucide="folder-plus" class="h-6 w-6"></i>
+          </div>
+          <h3 class="font-display text-base font-bold text-white mb-1">Yeni Notlar Yakında Eklenecek</h3>
+          <p class="text-xs text-slate-400 max-w-xs leading-relaxed">
+            Dönem ilerledikçe <span class="text-sky-300 font-medium">Muhammed Ziyade</span> tarafından hazırlanan yeni Matematik ve Fizik fasikülleri bu arşive eklenecektir.
+          </p>
+        `;
+        grid.appendChild(comingSoonCard);
+      }
+
+      lucide.createIcons();
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.category-tab').forEach(btn => {
+        btn.classList.remove('bg-gradient-to-r', 'from-sky-500', 'to-indigo-600', 'text-white', 'shadow-lg', 'shadow-sky-500/25');
+        btn.classList.add('text-slate-300');
+      });
+      const activeBtn = document.getElementById('tab-' + cat);
+      activeBtn.classList.add('bg-gradient-to-r', 'from-sky-500', 'to-indigo-600', 'text-white', 'shadow-lg', 'shadow-sky-500/25');
+      activeBtn.classList.remove('text-slate-300');
+      renderNotes();
+    }
+
+    function handleSearch(val) {
+      currentSearch = val;
+      renderNotes();
+    }
+
+    // =========================================================================
+    // 5. PROTECTED DOCUMENT & REAL PDF CANVAS VIEWER (NO DOWNLOAD)
+    // =========================================================================
+    const viewerModal = document.getElementById('viewer-modal');
+    const protectedSheet = document.getElementById('protected-sheet');
+    const pdfCanvasContainer = document.getElementById('pdf-canvas-container');
+    const builtInNoteContainer = document.getElementById('built-in-note-container');
+    const pdfCanvas = document.getElementById('the-pdf-canvas');
+    const pdfCtx = pdfCanvas.getContext('2d');
+
+    let activeNote = null;
+    let pdfDoc = null;
+    let currentPage = 1;
+    let totalPages = 1;
+    let currentZoom = 1.0;
+    let isRealPdfMode = false;
+
+    function populateWatermarks() {
+      const layer = document.getElementById('dynamic-watermark-layer');
+      layer.innerHTML = '';
+      const nowStr = new Date().toLocaleDateString('tr-TR');
+      for (let i = 0; i < 28; i++) {
+        const span = document.createElement('span');
+        span.className = 'watermark-item';
+        span.textContent = `MUHAMMED ZİYADE • İZİNSİZ PAYLAŞILAMAZ • ${SESSION_ID} • ${nowStr}`;
+        layer.appendChild(span);
+      }
+    }
+
+    async function openNoteViewer(noteId) {
+      activeNote = NOTES_DATA.find(n => n.id === noteId);
+      if (!activeNote) return;
+
+      currentZoom = 1.0;
+      currentPage = 1;
+      updateZoomDisplay();
+      populateWatermarks();
+
+      // Update Header Info
+      const badge = document.getElementById('viewer-badge');
+      badge.textContent = activeNote.category === 'matematik' ? 'MATEMATİK' : 'FİZİK';
+      badge.className = activeNote.category === 'matematik'
+        ? 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-sky-500/20 text-sky-300 border border-sky-500/30'
+        : 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-purple-500/20 text-purple-300 border border-purple-500/30';
+      
+      document.getElementById('viewer-title').textContent = `${activeNote.code} — ${activeNote.title}`;
+
+      viewerModal.classList.remove('hidden');
+      viewerModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      // Try loading real PDF from pdfUrl if present; otherwise fallback cleanly to structured lecture sheet
+      if (activeNote.pdfUrl && window.pdfjsLib) {
+        try {
+          const loadingTask = pdfjsLib.getDocument(activeNote.pdfUrl);
+          pdfDoc = await loadingTask.promise;
+          isRealPdfMode = true;
+          totalPages = pdfDoc.numPages;
+          pdfCanvasContainer.classList.remove('hidden');
+          builtInNoteContainer.classList.add('hidden');
+          await renderPdfPage(1);
+          updatePaginationUI();
+          return;
+        } catch (err) {
+          // Local PDF file not yet placed in /notlar folder -> switch to built-in lecture view
+          isRealPdfMode = false;
+          pdfDoc = null;
+        }
+      }
+
+      // Built-in Lecture Sheet Mode
+      isRealPdfMode = false;
+      pdfCanvasContainer.classList.add('hidden');
+      builtInNoteContainer.classList.remove('hidden');
+      totalPages = activeNote.fallbackContent.length;
+      renderBuiltInPage(1);
+      updatePaginationUI();
+    }
+
+    // Handle User Uploading Their Own PDF File to Test Protection
+    document.getElementById('custom-pdf-input').addEventListener('change', async function (e) {
+      const file = e.target.files[0];
+      if (!file || file.type !== 'application/pdf') return;
+
+      const fileReader = new FileReader();
+      fileReader.onload = async function () {
+        const typedarray = new Uint8Array(this.result);
+        try {
+          pdfDoc = await pdfjsLib.getDocument(typedarray).promise;
+          isRealPdfMode = true;
+          currentPage = 1;
+          totalPages = pdfDoc.numPages;
+          currentZoom = 1.0;
+          updateZoomDisplay();
+          populateWatermarks();
+
+          document.getElementById('viewer-badge').textContent = 'ÖZEL PDF';
+          document.getElementById('viewer-title').textContent = file.name.replace('.pdf', '');
+
+          pdfCanvasContainer.classList.remove('hidden');
+          builtInNoteContainer.classList.add('hidden');
+
+          viewerModal.classList.remove('hidden');
+          viewerModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+
+          await renderPdfPage(1);
+          updatePaginationUI();
+        } catch (err) {
+          alert('PDF dosyası okunurken bir hata oluştu.');
+        }
+      };
+      fileReader.readAsArrayBuffer(file);
+      e.target.value = '';
+    });
+
+    async function renderPdfPage(num) {
+      if (!pdfDoc) return;
+      const page = await pdfDoc.getPage(num);
+      const viewport = page.getViewport({ scale: 1.5 });
+      pdfCanvas.height = viewport.height;
+      pdfCanvas.width = viewport.width;
+
+      await page.render({
+        canvasContext: pdfCtx,
+        viewport: viewport
+      }).promise;
+    }
+
+    function renderBuiltInPage(num) {
+      if (!activeNote) return;
+      const pageObj = activeNote.fallbackContent[num - 1] || activeNote.fallbackContent[0];
+      document.getElementById('sheet-course-code').textContent = `${activeNote.code} • ${activeNote.category.toUpperCase()} ARŞİVİ`;
+      document.getElementById('sheet-heading').textContent = activeNote.title;
+      document.getElementById('sheet-body').innerHTML = `
+        <h3 class="font-display text-xl font-bold text-sky-300 mb-3">${pageObj.heading}</h3>
+        ${pageObj.body}
+      `;
+      document.getElementById('sheet-footer-page').textContent = `Sayfa ${num} / ${totalPages}`;
+    }
+
+    function updatePaginationUI() {
+      document.getElementById('current-page-num').textContent = currentPage;
+      document.getElementById('total-page-num').textContent = totalPages;
+      document.getElementById('btn-prev-page').disabled = currentPage <= 1;
+      document.getElementById('btn-next-page').disabled = currentPage >= totalPages;
+    }
+
+    async function prevPage() {
+      if (currentPage <= 1) return;
+      currentPage--;
+      if (isRealPdfMode) await renderPdfPage(currentPage);
+      else renderBuiltInPage(currentPage);
+      updatePaginationUI();
+      document.getElementById('viewer-scroll-area').scrollTop = 0;
+    }
+
+    async function nextPage() {
+      if (currentPage >= totalPages) return;
+      currentPage++;
+      if (isRealPdfMode) await renderPdfPage(currentPage);
+      else renderBuiltInPage(currentPage);
+      updatePaginationUI();
+      document.getElementById('viewer-scroll-area').scrollTop = 0;
+    }
+
+    function changeZoom(delta) {
+      currentZoom = Math.min(1.75, Math.max(0.65, +(currentZoom + delta).toFixed(2)));
+      updateZoomDisplay();
+    }
+
+    function updateZoomDisplay() {
+      document.getElementById('zoom-level').textContent = Math.round(currentZoom * 100) + '%';
+      protectedSheet.style.transform = `scale(${currentZoom})`;
+    }
+
+    function closeViewer() {
+      viewerModal.classList.add('hidden');
+      viewerModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE GEOMETRIC NEURAL CANVAS BACKGROUND
+    // =========================================================================
+    const bgCanvas = document.getElementById('neural-bg');
+    const bgCtx = bgCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeBgCanvas);
+    resizeBgCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * bgCanvas.width;
+        this.y = Math.random() * bgCanvas.height;
+        this.vx = (Math.random() - 0.5) * 0.45;
+        this.vy = (Math.random() - 0.5) * 0.45;
+        this.radius = Math.random() * 1.8 + 0.6;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > bgCanvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > bgCanvas.height) this.vy *= -1;
+      }
+      draw() {
+        bgCtx.beginPath();
+        bgCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        bgCtx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+        bgCtx.fill();
+      }
+    }
+
+    for (let i = 0; i < 55; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            bgCtx.beginPath();
+            bgCtx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / 130)})`;
+            bgCtx.lineWidth = 0.8;
+            bgCtx.moveTo(particles[i].x, particles[i].y);
+            bgCtx.lineTo(particles[j].x, particles[j].y);
+            bgCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateBg);
+    }
+
+    // Boot App
+    updateDashboardCounts();
+    renderNotes();
+    animateBg();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
