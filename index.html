@@ -63,20 +63,21 @@
   </script>
 
   <style>
-    /* Kopyalama, Seçme ve Uzun Basma Koruması */
-    * {
-      -webkit-user-select: none !important;
-      -moz-user-select: none !important;
-      -ms-user-select: none !important;
-      user-select: none !important;
-      -webkit-touch-callout: none !important;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    /* Genel Seçim Koruması (Kod Bloğu Hariç) */
     body {
       background-color: #060913;
       color: #f8fafc;
       overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Algoritma Python Kodları Kopyalanabilir ve Seçilebilir */
+    .selectable-code, .selectable-code * {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      user-select: text !important;
     }
 
     /* Yazdırma (Ctrl+P) Koruması */
@@ -188,7 +189,7 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-transparent">
+<body class="antialiased">
 
   <!-- Hareketli Geometrik Ağ Arka Planı -->
   <canvas id="neural-bg"></canvas>
@@ -212,7 +213,7 @@
       </h2>
 
       <p class="text-slate-300 text-xs sm:text-base leading-relaxed mb-5">
-        Bu platformdaki tüm ders notları <span class="text-sky-400 font-semibold">Muhammed Ziyade</span> tarafından hazırlanmış ve şifrelenmiştir. Kaynak kodunu inceleme (<span class="font-mono text-red-400">F12 / Inspect</span>), indirme veya kopyalama girişimleri güvenlik sistemi tarafından engellenmiştir.
+        Matematik ve Fizik PDF notları <span class="text-sky-400 font-semibold">Muhammed Ziyade</span> tarafından korunmaktadır. Kaynak kodunu inceleme (<span class="font-mono text-red-400">F12 / Inspect</span>) veya PDF indirme girişimleri engellenmiştir. <em>(Not: Algoritma kodlarını doğrudan içindeki "Kopyala" butonuyla alabilirsiniz.)</em>
       </p>
 
       <div class="rounded-xl bg-red-950/40 border border-red-500/20 p-3 sm:p-3.5 mb-6 text-left font-mono text-[11px] sm:text-xs text-red-300 space-y-1">
@@ -226,7 +227,7 @@
         </div>
         <div class="flex justify-between">
           <span>Durum:</span>
-          <span class="text-amber-400">İçerik Koruması Aktif • İzleniyor</span>
+          <span class="text-amber-400">PDF Koruması Aktif • İzleniyor</span>
         </div>
       </div>
 
@@ -240,14 +241,12 @@
   <!-- ANA UYGULAMA -->
   <div id="app-root" class="min-h-screen flex flex-col transition-all duration-300">
     
-    <!-- Üst Güvenlik Şeridi -->
+    <!-- Üst Bilgi Şeridi -->
     <div class="bg-gradient-to-r from-sky-950/90 via-indigo-950/90 to-sky-950/90 border-b border-sky-500/20 py-2 px-3 sm:px-4 text-[11px] sm:text-xs font-mono text-sky-300">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 truncate">
           <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-          <span class="truncate">DRM KORUMALI ARŞİV</span>
-          <span class="hidden md:inline text-slate-500">|</span>
-          <span class="hidden md:inline text-slate-300">İndirme, Kopyalama ve Kaynak İnceleme Kilitli</span>
+          <span class="truncate">PDF DRM KORUMALI • PYTHON KODLARI AÇIK KAYNAK</span>
         </div>
         <div class="flex items-center gap-3 sm:gap-4 shrink-0">
           <span class="text-slate-400 hidden sm:inline">Oturum: <strong id="header-session-id" class="text-sky-400">MZ-2026</strong></span>
@@ -277,7 +276,7 @@
                 <i data-lucide="terminal" class="h-3 w-3"></i> Bilgisayar Bilimleri
               </span>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-400 truncate">Matematik, Fizik & Algoritma Ders Notları</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 truncate">Matematik, Fizik & Algoritma (Python) Arşivi</p>
           </div>
         </div>
 
@@ -290,9 +289,9 @@
             <input type="file" id="custom-pdf-input" accept="application/pdf" class="hidden" />
           </label>
 
-          <button onclick="triggerSecurityModal('Manuel Güvenlik Kalkanı Testi (F12 Simülasyonu)')" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 active:scale-95 border border-emerald-500/30 text-xs font-mono font-medium text-emerald-300 transition-all cursor-pointer" title="Kalkan aktif - Test etmek için tıkla">
+          <button onclick="triggerSecurityModal('Manuel Güvenlik Kalkanı Testi (F12 Simülasyonu)')" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 active:scale-95 border border-emerald-500/30 text-xs font-mono font-medium text-emerald-300 transition-all cursor-pointer" title="PDF Kalkanı aktif">
             <i data-lucide="shield-check" class="h-4 w-4 text-emerald-400"></i>
-            <span class="hidden md:inline">Kalkan Aktif</span>
+            <span class="hidden md:inline">PDF Kalkanı Aktif</span>
           </button>
         </div>
       </div>
@@ -308,65 +307,67 @@
           <div class="max-w-2xl">
             <div class="inline-flex items-center gap-2 rounded-full bg-sky-500/10 border border-sky-500/25 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-sky-300 mb-3 sm:mb-4">
               <i data-lucide="sparkles" class="h-3.5 w-3.5 text-sky-400"></i>
-              <span>Özel Paylaşım Ağı • Yalnızca Görüntüleme İzni</span>
+              <span>Sınıf Arkadaşları İçin Özel Ders & Kod Paylaşım Ağı</span>
             </div>
             <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-3 sm:mb-4">
               Matematik, Fizik & Algoritma <br class="hidden sm:inline" />
               <span class="bg-gradient-to-r from-sky-400 via-emerald-400 to-indigo-400 bg-clip-text text-transparent">
-                Özel Ders Notları Arşivi
+                Ders Notları ve Kod Arşivi
               </span>
             </h2>
             <p class="text-slate-300 text-xs sm:text-base leading-relaxed mb-5 sm:mb-6">
-              Sınavlara hazırlanan sınıf arkadaşlarım için özenle hazırladığım ders notlarına ve Python algoritma çalışmalarına buradan kesintisiz erişebilirsiniz. Emeğin korunması amacıyla <strong class="text-white">indirme, yazdırma ve kopyalama</strong> devre dışı bırakılmıştır.
+              Matematik ve Fizik fasikülleri filigran ve indirme engeli ile korunmaktadır. <strong class="text-emerald-400">Algoritma (.py)</strong> dosyaları ise editörünüze kopyalayıp çalıştırabilmeniz için tek tıkla kopyalama ve indirmeye açıktır.
             </p>
 
             <!-- İstatistik Kutuları -->
             <div class="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-md">
               <div class="rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/10 p-3 sm:p-3.5 text-center sm:text-left">
                 <div id="stat-total-notes" class="font-display text-xl sm:text-2xl font-bold text-white">9</div>
-                <div class="text-[11px] sm:text-xs text-slate-400">Aktif Fasikül</div>
+                <div class="text-[11px] sm:text-xs text-slate-400">Toplam Kaynak</div>
               </div>
               <div class="rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/10 p-3 sm:p-3.5 text-center sm:text-left">
-                <div id="stat-total-pages" class="font-display text-xl sm:text-2xl font-bold text-sky-400">48</div>
-                <div class="text-[11px] sm:text-xs text-slate-400">Toplam Sayfa</div>
+                <div id="stat-total-pages" class="font-display text-xl sm:text-2xl font-bold text-sky-400">5</div>
+                <div class="text-[11px] sm:text-xs text-slate-400">Korumalı PDF</div>
               </div>
               <div class="rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/10 p-3 sm:p-3.5 text-center sm:text-left">
-                <div class="font-display text-xl sm:text-2xl font-bold text-emerald-400">%100</div>
-                <div class="text-[11px] sm:text-xs text-slate-400">Filigran Korumalı</div>
+                <div id="stat-total-py" class="font-display text-xl sm:text-2xl font-bold text-emerald-400">4</div>
+                <div class="text-[11px] sm:text-xs text-slate-400">Python (.py) Kod</div>
               </div>
             </div>
           </div>
 
-          <!-- Telif Kartı -->
+          <!-- Bilgi Kartı -->
           <div class="lg:w-80 rounded-2xl bg-[#070b19]/90 border border-sky-500/25 p-4 sm:p-5 shadow-xl animate-float">
             <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3.5">
-              <span class="text-[11px] sm:text-xs font-mono text-slate-400">TELİF & KORUMA SERTİFİKASI</span>
+              <span class="text-[11px] sm:text-xs font-mono text-slate-400">ERİŞİM POLİTİKASI</span>
               <i data-lucide="fingerprint" class="h-5 w-5 text-sky-400"></i>
             </div>
             <div class="space-y-2.5 text-xs">
               <div class="flex items-center justify-between">
-                <span class="text-slate-400">Not Sahibi:</span>
+                <span class="text-slate-400">Hazırlayan:</span>
                 <span class="font-semibold text-white">Muhammed Ziyade</span>
               </div>
               <div class="flex items-center justify-between">
-                <span class="text-slate-400">Bölüm:</span>
-                <span class="text-sky-300 font-medium">Bilgisayar Bilimleri</span>
+                <span class="text-slate-400">Matematik & Fizik:</span>
+                <span class="inline-flex items-center gap-1 text-amber-400 font-mono font-bold">
+                  <i data-lucide="lock" class="h-3.5 w-3.5"></i> DRM KORUMALI
+                </span>
               </div>
               <div class="flex items-center justify-between">
-                <span class="text-slate-400">PDF İndirme:</span>
-                <span class="inline-flex items-center gap-1 text-red-400 font-mono font-bold">
-                  <i data-lucide="x-circle" class="h-3.5 w-3.5"></i> ENGELLİ
+                <span class="text-slate-400">Algoritma (.py):</span>
+                <span class="inline-flex items-center gap-1 text-emerald-400 font-mono font-bold">
+                  <i data-lucide="copy" class="h-3.5 w-3.5"></i> KOPYALA / İNDİR
                 </span>
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-slate-400">F12 / Sağ Tık:</span>
-                <span class="inline-flex items-center gap-1 text-amber-400 font-mono font-bold">
-                  <i data-lucide="alert-triangle" class="h-3.5 w-3.5"></i> UYARI AKTİF
+                <span class="inline-flex items-center gap-1 text-red-400 font-mono font-bold">
+                  <i data-lucide="shield" class="h-3.5 w-3.5"></i> ENGELLİ
                 </span>
               </div>
             </div>
             <div class="mt-3.5 pt-3 border-t border-white/10 text-[11px] font-mono text-center text-slate-500">
-              Mobil & Masaüstü Canvas Motoru v3.4
+              Canlı .py Okuyucu & PDF Canvas v4.0
             </div>
           </div>
         </div>
@@ -377,10 +378,10 @@
     <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full mb-6 sm:mb-8">
       <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
         
-        <!-- Mobil Uyumlu Yatay Kaydırılabilir Kategori Sekmeleri -->
+        <!-- Kategori Sekmeleri -->
         <div class="flex overflow-x-auto no-scrollbar max-w-full p-1.5 rounded-2xl glass-panel border border-white/10 self-start gap-1">
           <button onclick="filterCategory('all')" id="tab-all" class="category-tab active whitespace-nowrap shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-lg shadow-sky-500/25">
-            Tüm Notlar (<span id="count-all">9</span>)
+            Tümü (<span id="count-all">9</span>)
           </button>
           <button onclick="filterCategory('matematik')" id="tab-matematik" class="category-tab whitespace-nowrap shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2">
             <i data-lucide="sigma" class="h-4 w-4 text-sky-400"></i>
@@ -392,7 +393,7 @@
           </button>
           <button onclick="filterCategory('algoritma')" id="tab-algoritma" class="category-tab whitespace-nowrap shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2">
             <i data-lucide="code-2" class="h-4 w-4 text-emerald-400"></i>
-            Algoritma (<span id="count-alg">4</span>)
+            Algoritma .py (<span id="count-alg">4</span>)
           </button>
         </div>
 
@@ -433,13 +434,13 @@
           <span>Bilgisayar Bilimleri Ders Notları Platformu</span>
         </div>
         <div>
-          © 2026 Muhammed Ziyade. Tüm hakları saklıdır. İzinsiz çoğaltılamaz ve dağıtılamaz.
+          © 2026 Muhammed Ziyade. PDF notları korumalıdır; Python kodları eğitim amaçlı paylaşılabilir.
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- MOBİL & MASAÜSTÜ UYUMLU KORUMALI BELGE / KOD GÖRÜNTÜLEYİCİ -->
+  <!-- GÖRÜNTÜLEYİCİ MODAL (HEM KORUMALI PDF HEM KOPYALANABİLİR .PY KODU) -->
   <div id="viewer-modal" class="fixed inset-0 z-50 hidden flex-col bg-[#040711]/95 backdrop-blur-2xl">
     
     <!-- Üst Kontrol Çubuğu -->
@@ -453,32 +454,48 @@
             <span id="viewer-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0">MATEMATİK</span>
             <h3 id="viewer-title" class="font-display font-bold text-white text-xs sm:text-base truncate">Süreklilik</h3>
           </div>
-          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">Hazırlayan: <span class="text-sky-400 font-semibold">Muhammed Ziyade</span> • Sola/sağa kaydırarak sayfa geçebilirsiniz</p>
+          <p id="viewer-subtitle-info" class="text-[10px] sm:text-[11px] text-slate-400 truncate">Hazırlayan: Muhammed Ziyade</p>
         </div>
       </div>
 
-      <!-- Yakınlaştırma ve Sayfa Geçişi -->
+      <!-- Kontroller: PDF için Zoom/Sayfa | Python (.py) için Kopyala/İndir -->
       <div class="flex items-center gap-1.5 sm:gap-3 ml-auto">
-        <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1">
-          <button onclick="changeZoom(-0.15)" class="p-1.5 rounded-lg hover:bg-white/10 active:scale-90 text-slate-300 cursor-pointer" title="Uzaklaştır">
-            <i data-lucide="zoom-out" class="h-4 w-4"></i>
+        
+        <!-- Python Kod Butonları (Sadece .py dosyalarında görünür) -->
+        <div id="py-action-buttons" class="hidden flex items-center gap-2">
+          <button onclick="copyPythonCode()" id="btn-copy-py" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 active:scale-95 border border-emerald-500/40 text-xs font-semibold text-emerald-300 transition-all cursor-pointer">
+            <i data-lucide="copy" class="h-4 w-4"></i>
+            <span id="copy-py-label">Tüm Kodu Kopyala</span>
           </button>
-          <span id="zoom-level" class="px-1.5 sm:px-2 text-[11px] sm:text-xs font-mono text-slate-300">100%</span>
-          <button onclick="changeZoom(0.15)" class="p-1.5 rounded-lg hover:bg-white/10 active:scale-90 text-slate-300 cursor-pointer" title="Yakınlaştır">
-            <i data-lucide="zoom-in" class="h-4 w-4"></i>
+          <button onclick="downloadPythonFile()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 active:scale-95 border border-sky-500/40 text-xs font-semibold text-sky-300 transition-all cursor-pointer">
+            <i data-lucide="download" class="h-4 w-4"></i>
+            <span class="hidden sm:inline">.py İndir</span>
           </button>
         </div>
 
-        <div class="flex items-center gap-1 sm:gap-1.5 bg-white/5 border border-white/10 rounded-xl px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-mono">
-          <button onclick="prevPage()" id="btn-prev-page" class="p-1.5 rounded hover:bg-white/10 active:scale-90 text-slate-300 disabled:opacity-30 cursor-pointer">
-            <i data-lucide="chevron-left" class="h-4 w-4"></i>
-          </button>
-          <span class="text-slate-300 whitespace-nowrap">
-            <span class="hidden sm:inline">Sayfa </span><strong id="current-page-num" class="text-white">1</strong>/<span id="total-page-num">1</span>
-          </span>
-          <button onclick="nextPage()" id="btn-next-page" class="p-1.5 rounded hover:bg-white/10 active:scale-90 text-slate-300 disabled:opacity-30 cursor-pointer">
-            <i data-lucide="chevron-right" class="h-4 w-4"></i>
-          </button>
+        <!-- PDF Kontrolleri (Sadece PDF dosyalarında görünür) -->
+        <div id="pdf-action-buttons" class="flex items-center gap-1.5 sm:gap-3">
+          <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1">
+            <button onclick="changeZoom(-0.15)" class="p-1.5 rounded-lg hover:bg-white/10 active:scale-90 text-slate-300 cursor-pointer" title="Uzaklaştır">
+              <i data-lucide="zoom-out" class="h-4 w-4"></i>
+            </button>
+            <span id="zoom-level" class="px-1.5 sm:px-2 text-[11px] sm:text-xs font-mono text-slate-300">100%</span>
+            <button onclick="changeZoom(0.15)" class="p-1.5 rounded-lg hover:bg-white/10 active:scale-90 text-slate-300 cursor-pointer" title="Yakınlaştır">
+              <i data-lucide="zoom-in" class="h-4 w-4"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1 sm:gap-1.5 bg-white/5 border border-white/10 rounded-xl px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-mono">
+            <button onclick="prevPage()" id="btn-prev-page" class="p-1.5 rounded hover:bg-white/10 active:scale-90 text-slate-300 disabled:opacity-30 cursor-pointer">
+              <i data-lucide="chevron-left" class="h-4 w-4"></i>
+            </button>
+            <span class="text-slate-300 whitespace-nowrap">
+              <span class="hidden sm:inline">Sayfa </span><strong id="current-page-num" class="text-white">1</strong>/<span id="total-page-num">1</span>
+            </span>
+            <button onclick="nextPage()" id="btn-next-page" class="p-1.5 rounded hover:bg-white/10 active:scale-90 text-slate-300 disabled:opacity-30 cursor-pointer">
+              <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            </button>
+          </div>
         </div>
 
         <button onclick="closeViewer()" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-semibold text-red-300 transition-colors cursor-pointer">
@@ -487,10 +504,33 @@
       </div>
     </div>
 
-    <!-- Belge Görüntüleme Alanı -->
+    <!-- Belge / Kod Görüntüleme Alanı -->
     <div id="viewer-scroll-area" class="flex-1 overflow-auto relative flex justify-center p-2 sm:p-8 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px]">
       
-      <!-- Korumalı Sayfa Çerçevesi -->
+      <!-- 1. MOD: GERÇEK PYTHON (.PY) DOSYA EDİTÖR GÖRÜNÜMÜ (KORUMASIZ & KOPYALANABİLİR) -->
+      <div id="python-code-container" class="hidden max-w-5xl w-full h-fit rounded-2xl border border-emerald-500/30 bg-[#080d1a] shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden">
+        <!-- Editör Üst Barı -->
+        <div class="flex items-center justify-between px-4 py-3 bg-[#0d1426] border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="h-3 w-3 rounded-full bg-red-500/80"></span>
+            <span class="h-3 w-3 rounded-full bg-amber-500/80"></span>
+            <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
+            <span id="py-filename-display" class="ml-2 font-mono text-xs text-emerald-400 font-bold">alg-1.py</span>
+          </div>
+          <div id="py-line-count" class="font-mono text-[11px] text-slate-400">Yükleniyor...</div>
+        </div>
+
+        <!-- Satır Numaralı Kod Alanı -->
+        <div class="overflow-x-auto p-4 sm:p-6 bg-[#060a14]">
+          <table class="w-full border-collapse font-mono text-xs sm:text-sm leading-relaxed">
+            <tbody id="py-code-table-body">
+              <!-- Satırlar JS ile doldurulur -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. MOD: DRM KORUMALI PDF SAYFA ÇERÇEVESİ -->
       <div id="protected-sheet" class="relative bg-[#0f172a] border border-sky-500/30 rounded-xl shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden transition-transform duration-200 origin-top max-w-4xl w-full h-fit">
         
         <!-- Dinamik Çapraz Filigran -->
@@ -499,12 +539,12 @@
         <!-- Görünmez Sürükleme/Kaydetme Engeli -->
         <div class="absolute inset-0 z-30 bg-transparent" oncontextmenu="return false;" ondragstart="return false;"></div>
 
-        <!-- Mod A: Gerçek PDF Canvas Görüntüleyici -->
+        <!-- Gerçek PDF Canvas Görüntüleyici -->
         <div id="pdf-canvas-container" class="hidden relative z-10 flex flex-col items-center bg-white w-full">
           <canvas id="the-pdf-canvas" class="w-full h-auto block"></canvas>
         </div>
 
-        <!-- Mod B: Ders Notu & Algoritma Python Kod Görünümü -->
+        <!-- PDF Henüz Yüklenmediyse Gösterilen Yedek Bilgi Ekranı -->
         <div id="built-in-note-container" class="relative z-10 p-5 sm:p-12 text-slate-100 min-h-[580px] sm:min-h-[780px] flex flex-col justify-between bg-gradient-to-b from-[#0f172a] to-[#090e1c]">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-b-2 border-sky-500/30 pb-4 sm:pb-5 mb-6 sm:mb-8">
@@ -533,8 +573,8 @@
       </div>
     </div>
 
-    <!-- Alt Mobil Hızlı Gezinme Çubuğu -->
-    <div class="sm:hidden border-t border-white/10 bg-[#080d1d] px-4 py-2.5 flex items-center justify-between gap-3 shrink-0">
+    <!-- Alt Mobil Gezinme Çubuğu -->
+    <div id="mobile-bottom-bar" class="sm:hidden border-t border-white/10 bg-[#080d1d] px-4 py-2.5 flex items-center justify-between gap-3 shrink-0">
       <button onclick="prevPage()" id="mobile-prev-btn" class="flex-1 py-2.5 rounded-xl bg-white/5 active:bg-white/15 border border-white/10 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5 disabled:opacity-35">
         <i data-lucide="chevron-left" class="h-4 w-4"></i> Önceki
       </button>
@@ -567,12 +607,13 @@
     updateClock();
 
     // =========================================================================
-    // 2. GÜVENLİK KALKANI (F12, SAĞ TIK, KOPYALAMA, YAZDIRMA ENGELİ)
+    // 2. GÜVENLİK KALKANI (SADECE PDF VE SAYFA KAYNAĞI İÇİN AKTİF)
     // =========================================================================
     const securityModal = document.getElementById('security-modal');
     const securityBox = document.getElementById('security-box');
     const breachReason = document.getElementById('breach-reason');
     let isSecurityModalOpen = false;
+    let isPythonViewerOpen = false;
 
     function triggerSecurityModal(reasonText) {
       breachReason.textContent = reasonText;
@@ -594,6 +635,10 @@
     }
 
     document.addEventListener('contextmenu', function (e) {
+      // Python kod alanında sağ tık ile kopyalamaya izin ver
+      if (isPythonViewerOpen && e.target.closest('#python-code-container')) {
+        return true;
+      }
       e.preventDefault();
       triggerSecurityModal('Sağ Tık (Context Menu) Koruması');
       return false;
@@ -620,7 +665,7 @@
 
       if ((e.ctrlKey || e.metaKey) && ['S', 's'].includes(e.key)) {
         e.preventDefault();
-        triggerSecurityModal('Dosya İndirme / Kaydetme (Ctrl+S) Engellendi');
+        triggerSecurityModal('Sayfa Kaydetme (Ctrl+S) Engellendi');
         return false;
       }
 
@@ -651,47 +696,25 @@
     }, 1000);
 
     // =========================================================================
-    // 3. DERS NOTLARI VERİTABANI — YENİ NOTLARI SADECE BURAYA EKLE!
+    // 3. DERS NOTLARI VE PYTHON DOSYALARI VERİTABANI
     // =========================================================================
     const NOTES_DATA = [
-      // --- MATEMATİK (PDF Dosyaları: notlar/ klasöründe) ---
+      // --- MATEMATİK (Korumalı PDF'ler: notlar/ klasöründe) ---
       {
         id: 'mat-101',
         code: 'MAT-101',
         category: 'matematik',
+        type: 'pdf',
         title: 'Süreklilik',
         subtitle: 'İç ve Uç Noktalarda Süreklilik, Max-Min ve Ara Değer Teoremleri',
-        pages: 5,
+        badgeInfo: '5 Sayfa • PDF',
         date: 'Kasım 2026',
-        pdfUrl: 'notlar/sureklilik.pdf',
+        fileUrl: 'notlar/sureklilik.pdf',
         topics: ['İç & Uç Nokta Sürekliliği', 'Sağ-Sol Süreklilik', 'Max-Min Teoremi', 'Ara Değer Teoremi'],
         fallbackContent: [
           {
             heading: '1. İç ve Uç Noktalarda Süreklilik Tanımı',
-            body: `
-              <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/25 mb-4">
-                <div class="text-xs font-mono text-sky-400 mb-1">TANIM • İÇ NOKTADA SÜREKLİLİK</div>
-                <p class="text-white font-medium">Bir <em>f</em> fonksiyonunun tanım kümesinin bir <em>c</em> iç noktasında <strong>lim<sub>x→c</sub> f(x) = f(c)</strong> eşitliği sağlanıyorsa <em>f</em> fonksiyonu <em>c</em> noktasında süreklidir. Grafikte (c, f(c)) noktasında kopma veya sıçrama bulunmaz.</p>
-              </div>
-              <ul class="list-disc pl-5 space-y-2 text-slate-300">
-                <li><strong>Sağ ve Sol Süreklilik:</strong> lim<sub>x→c⁺</sub> f(x) = f(c) ise sağdan sürekli, lim<sub>x→c⁻</sub> f(x) = f(c) ise soldan süreklidir.</li>
-                <li><strong>Heaviside Fonksiyonu H(x):</strong> x &lt; 0 için 0, x ≥ 0 için 1 değerini alır; x = 0 noktasında sağdan süreklidir fakat sürekli değildir.</li>
-                <li><strong>Uç Noktalar:</strong> f(x) = √(4 - x²) fonksiyonu [-2, 2] kapalı aralığında uç noktalarda da sürekli olduğundan tanım kümesi üzerinde sürekli bir fonksiyondur.</li>
-              </ul>
-            `
-          },
-          {
-            heading: '2. Max-Min ve Ara Değer Teoremleri',
-            body: `
-              <div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/25 mb-4">
-                <div class="text-xs font-mono text-indigo-400 mb-1">TEOREMLER • KAPALI SONLU [a, b] ARALIĞI</div>
-                <p class="text-slate-200">Kapalı ve sonlu [a, b] aralığında sürekli bir <em>f</em> fonksiyonu mutlaka bir en küçük <em>f(p)</em> ve en büyük <em>f(q)</em> değerine ulaşır. Ayrıca f(a)·f(b) &lt; 0 ise (a, b) aralığında en az bir <strong>f(c) = 0</strong> kökü vardır.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs sm:text-sm space-y-2">
-                <div class="text-emerald-400 font-bold">Sınav Sorusu: x³ - x - 1 = 0 denkleminin [1, 2] aralığında kökü olduğunu gösteriniz.</div>
-                <div>f(1) = -1 &lt; 0 ve f(2) = 5 &gt; 0 ⇒ f(1)·f(2) &lt; 0 olduğundan Ara Değer Teoremi gereği [1, 2] aralığında kökü vardır.</div>
-              </div>
-            `
+            body: `<p class="text-slate-300">notlar/sureklilik.pdf dosyası yüklendiğinde tüm sayfalar otomatik açılır.</p>`
           }
         ]
       },
@@ -699,25 +722,17 @@
         id: 'mat-102',
         code: 'MAT-102',
         category: 'matematik',
+        type: 'pdf',
         title: 'Türev',
         subtitle: 'Limit Tanımıyla Türev, Teğet-Normal Doğruları, İspatlar ve Kurallar',
-        pages: 9,
+        badgeInfo: '9 Sayfa • PDF',
         date: 'Kasım 2026',
-        pdfUrl: 'notlar/turev.pdf',
+        fileUrl: 'notlar/turev.pdf',
         topics: ['Limit ile Türev Tanımı', 'Teğet & Normal Denklemi', 'Trigonometrik İspatlar', 'Çarpım & Bölüm Kuralı'],
         fallbackContent: [
           {
             heading: '1. Anlık Hız ve Limit Tanımıyla Türev',
-            body: `
-              <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/25 mb-4">
-                <div class="text-xs font-mono text-sky-400 mb-1">TÜREVİN LİMİT TANIMI</div>
-                <p class="font-mono text-white text-sm sm:text-base">f'(x₀) = lim<sub>h→0</sub> [ f(x₀ + h) - f(x₀) ] / h</p>
-              </div>
-              <div class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs sm:text-sm space-y-2">
-                <div class="text-emerald-400 font-bold">Örnek: y = x² parabolünün (2, 4) noktasındaki teğet denklemi</div>
-                <div>m = lim<sub>h→0</sub> [ (2 + h)² - 4 ] / h = 4 ⇒ y = 4x - 4</div>
-              </div>
-            `
+            body: `<p class="text-slate-300">notlar/turev.pdf dosyası yüklendiğinde tüm sayfalar otomatik açılır.</p>`
           }
         ]
       },
@@ -725,65 +740,37 @@
         id: 'mat-103',
         code: 'MAT-103',
         category: 'matematik',
+        type: 'pdf',
         title: 'Türev 2',
         subtitle: 'Yatay Teğet Doğruları, Zincir Kuralı, Logaritmik Türev ve Yüksek Mertebeden Türevler',
-        pages: 10,
+        badgeInfo: '10 Sayfa • PDF',
         date: 'Aralık 2026',
-        pdfUrl: 'notlar/turev-2.pdf',
+        fileUrl: 'notlar/turev-2.pdf',
         topics: ['Yatay Teğet Doğruları', 'Zincir Kuralı', 'Logaritmik Türev', 'Yüksek Mertebe & n. Türev'],
         fallbackContent: [
           {
-            heading: '1. Yatay Teğet Doğruları ve Zincir Kuralı (Chain Rule)',
-            body: `
-              <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/25 mb-4">
-                <div class="text-xs font-mono text-sky-400 mb-1">YATAY TEĞET & BİLEŞKE TÜREV</div>
-                <p class="font-mono text-white text-sm sm:text-base">Yatay Teğet: m = y' = 0 &nbsp;&nbsp;|&nbsp;&nbsp; Zincir Kuralı: [f(g(x))]' = f'(g(x)) · g'(x)</p>
-              </div>
-              <ul class="list-disc pl-5 space-y-2 text-slate-300">
-                <li><strong>Yatay Teğet Noktaları:</strong> y = x⁴ - 6x² + 4 eğrisinde y' = 4x³ - 12x = 0 kökleri x = 0 ve x = ±√3 olup yatay teğet doğruları y = 4 ve y = -5 doğrularıdır.</li>
-                <li><strong>Zincir Kuralı:</strong> y = f(u) ve u = g(x) iken dy/dx = (dy/du) · (du/dx) bağıntısıyla iç içe fonksiyonların türevi alınır.</li>
-              </ul>
-            `
-          },
-          {
-            heading: '2. Logaritmik Türev ve Yüksek Mertebeden (n. Mertebe) Türevler',
-            body: `
-              <div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/25 mb-4">
-                <div class="text-xs font-mono text-indigo-400 mb-1">LOGARİTMİK TÜREV YÖNTEMİ</div>
-                <p class="text-slate-200">y = [f(x)]<sup>g(x)</sup> biçimindeki tabanı ve üssü değişken ifadelerde önce her iki tarafın <strong>ln</strong>'i alınır (ln y = g(x)·ln f(x)), ardından çarpım türevi uygulanır. Örn: y = x<sup>x</sup> ⇒ y' = (ln x + 1)·x<sup>x</sup>.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs sm:text-sm space-y-1.5">
-                <div class="text-emerald-400 font-bold">n. Mertebeden Türev Örüntüleri:</div>
-                <div>• y = (1 + x)⁻¹ ⇒ y⁽ⁿ⁾ = (-1)ⁿ · n! · (1 + x)⁻⁽ⁿ⁺¹⁾</div>
-                <div>• y = x·eˣ ⇒ y⁽ⁿ⁾ = eˣ(n + x)</div>
-                <div>• y = ln(x + 3) ⇒ y⁽ⁿ⁾ = (-1)ⁿ⁺¹ · (n - 1)! · (x + 3)⁻ⁿ</div>
-              </div>
-            `
+            heading: '1. Yatay Teğet Doğruları, Zincir Kuralı ve Logaritmik Türev',
+            body: `<p class="text-slate-300">notlar/turev-2.pdf dosyası yüklendiğinde tüm 10 sayfa otomatik açılır.</p>`
           }
         ]
       },
 
-      // --- FİZİK (PDF Dosyaları: notlar/ klasöründe) ---
+      // --- FİZİK (Korumalı PDF'ler: notlar/ klasöründe) ---
       {
         id: 'fiz-101',
         code: 'FİZ-101',
         category: 'fizik',
+        type: 'pdf',
         title: '2 Boyutlu Hareket',
         subtitle: 'Düzgün Dairesel Hareket, Merkezcil İvme ve Göreli Hareket',
-        pages: 4,
+        badgeInfo: '4 Sayfa • PDF',
         date: 'Kasım 2026',
-        pdfUrl: 'notlar/2-boyutlu-hareket.pdf',
+        fileUrl: 'notlar/2-boyutlu-hareket.pdf',
         topics: ['Düzgün Dairesel Hareket', 'Merkezcil İvme', 'Periyot & Frekans', 'Göreli Hareket'],
         fallbackContent: [
           {
             heading: '1. Düzgün Dairesel Hareket ve Merkezcil İvme',
-            body: `
-              <div class="p-4 rounded-xl bg-purple-500/10 border border-purple-500/25 mb-4">
-                <div class="text-xs font-mono text-purple-400 mb-1">TEMEL BAĞINTILAR</div>
-                <p class="font-mono text-white text-sm sm:text-base">v = (2πr) / T &nbsp;&nbsp;|&nbsp;&nbsp; a<sub>merkezcil</sub> = v² / r = (4π²r) / T²</p>
-              </div>
-              <p class="text-slate-300">Hız vektörü yörüngeye her an teğettir; merkezcil ivme vektörü ise daima çemberin merkezine yöneliktir.</p>
-            `
+            body: `<p class="text-slate-300">notlar/2-boyutlu-hareket.pdf dosyası yüklendiğinde tüm sayfalar otomatik açılır.</p>`
           }
         ]
       },
@@ -791,238 +778,70 @@
         id: 'fiz-102',
         code: 'FİZ-102',
         category: 'fizik',
+        type: 'pdf',
         title: 'Newton Yasaları',
         subtitle: 'Eylemsizlik, F = m·a, Etki-Tepki, Sürtünme ve Eğik Düzlem Uygulamaları',
-        pages: 12,
+        badgeInfo: '12 Sayfa • PDF',
         date: 'Kasım 2026',
-        pdfUrl: 'notlar/newton-yasalari.pdf',
+        fileUrl: 'notlar/newton-yasalari.pdf',
         topics: ['Newton Hareket Yasaları', 'Serbest Cisim Diyagramı', 'Statik & Kinetik Sürtünme', 'Eğik Düzlem & Makara'],
         fallbackContent: [
           {
             heading: '1. Newton’un Üç Hareket Yasası',
-            body: `
-              <div class="p-4 rounded-xl bg-purple-500/10 border border-purple-500/25 mb-4">
-                <div class="text-xs font-mono text-purple-400 mb-1">DİNAMİĞİN TEMEL PRENSİPLERİ</div>
-                <p class="font-mono text-white text-sm sm:text-base">1. F⃗<sub>net</sub> = 0 ⇒ v⃗ = sabit &nbsp;|&nbsp; 2. F⃗<sub>net</sub> = m·a⃗ &nbsp;|&nbsp; 3. F⃗<sub>12</sub> = -F⃗<sub>21</sub></p>
-              </div>
-              <p class="text-slate-300">Sürtünme kuvveti f<sub>s</sub> = μ·N formülü ile hesaplanır ve hareket yönüne daima zıttır.</p>
-            `
+            body: `<p class="text-slate-300">notlar/newton-yasalari.pdf dosyası yüklendiğinde tüm sayfalar otomatik açılır.</p>`
           }
         ]
       },
 
-      // --- ALGORİTMA (Doğrudan Yerleşik Kod Görünümü — PDF Gerektirmez) ---
+      // --- ALGORİTMA (Doğrudan notlar/ klasöründeki .py dosyalarını okur!) ---
       {
         id: 'alg-101',
         code: 'ALG-101',
         category: 'algoritma',
+        type: 'py',
         title: 'Fonksiyonlar, *args ve Lambda',
         subtitle: 'def Tanımı, return Mantığı, Varsayılan Parametreler, *args ve Tek Satır Lambda',
-        pages: 2,
+        badgeInfo: 'alg-1.py',
         date: 'Aralık 2026',
-        pdfUrl: '',
-        topics: ['def & return', 'Varsayılan Parametre', '*args Esnek Argüman', 'lambda & filter'],
-        fallbackContent: [
-          {
-            heading: '1. Fonksiyon Tanımlama, Parametreler ve return Mantığı',
-            body: `
-              <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 mb-4">
-                <div class="text-xs font-mono text-emerald-400 mb-1">KRİTİK KURAL • return</div>
-                <p class="text-slate-200"><strong>return</strong> ifadesi fonksiyonu anında sonlandırır ve sonucu dışarı döndürür. <code>return</code> satırından sonra yazılan hiçbir kod çalıştırılmaz.</p>
-              </div>
-              <pre class="p-4 rounded-xl bg-[#060a16] border border-white/10 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">def faktoriyel(n):
-    sonuc = 1
-    for i in range(1, n + 1):
-        sonuc *= i
-    return sonuc
-
-# Varsayılan (Default) Parametre ve Anahtar Kelime Argümanı (kwargs)
-def dairenin_alani(r, pi=3.14):
-    return pi * r ** 2
-
-print(dairenin_alani(7))          # pi=3.14 kullanılır
-print(dairenin_alani(7, 3.145))   # pi=3.145 olur</pre>
-            `
-          },
-          {
-            heading: '2. Esnek Argümanlar (*args) ve Lambda Fonksiyonları',
-            body: `
-              <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-4">
-                <li><strong>*args Kullanımı:</strong> Fonksiyona kaç adet parametre gönderileceği belli olmadığında değerleri bir demet (tuple) olarak toplar.</li>
-                <li><strong>Lambda İfadeleri:</strong> <code>lambda parametre: ifade</code> yapısıyla tek satırlık isimsiz fonksiyonlar oluşturur.</li>
-              </ul>
-              <pre class="p-4 rounded-xl bg-[#060a16] border border-white/10 font-mono text-xs sm:text-sm text-sky-300 overflow-x-auto leading-relaxed"># *args ile sınırsız sayıda sayının ortalaması
-def ortalama(*sayilar):
-    if len(sayilar) == 0:
-        return 0
-    return sum(sayilar) / len(sayilar)
-
-# Tek satır koşul ve lambda fonksiyonu
-mutlak = lambda x: x if x >= 0 else -x
-sayilar = [1, 2, 3, 4, 5]
-ciftler = list(filter(lambda x: x % 2 == 0, sayilar))  # [2, 4]</pre>
-            `
-          }
-        ]
+        fileUrl: 'notlar/alg-1.py',
+        topics: ['def & return', 'Varsayılan Parametre', '*args Esnek Argüman', 'lambda & filter']
       },
       {
         id: 'alg-102',
         code: 'ALG-102',
         category: 'algoritma',
+        type: 'py',
         title: 'String (Metin) İşlemleri & Palindrom',
         subtitle: 'İndeksleme, Dilimleme (Slicing), String Metotları, Formatlama ve Palindrom Algoritması',
-        pages: 2,
+        badgeInfo: 'alg-2.py',
         date: 'Aralık 2026',
-        pdfUrl: '',
-        topics: ['Immutable & Slicing', 'strip / split / join', 'find & replace', 'Palindrom Kontrolü'],
-        fallbackContent: [
-          {
-            heading: '1. String Özellikleri, İndeksleme ve Dilimleme (Slicing)',
-            body: `
-              <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 mb-4">
-                <div class="text-xs font-mono text-emerald-400 mb-1">DEĞİŞTİRİLEMEZLİK (IMMUTABLE)</div>
-                <p class="text-slate-200">String ifadeler tanımlandıktan sonra tek bir karakteri doğrudan değiştirilemez (<code>a[1] = "a"</code> hata verir). Tek karakter almaya <strong>indeksleme</strong>, parça almaya <strong>dilimleme (slicing)</strong> denir.</p>
-              </div>
-              <pre class="p-4 rounded-xl bg-[#060a16] border border-white/10 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">metin = "Python Programlama"
-print(metin[0:6])     # "Python" (start:stop:step)
-print(metin[::2])     # İkişer atlayarak gider
-print(metin[::-1])    # Metni tamamen ters çevirir
-
-# Temizleme, Arama ve Bölme Metotları
-"  Python  ".strip()                 # Baş ve sondaki boşlukları siler
-"Python dili".find("java")          # Bulamazsa -1 döner
-"Elma, Armut".split(", ")           # ['Elma', 'Armut'] listesine böler
-" ".join(["Python", "Dili"])        # "Python Dili" olarak birleştirir
-"kullanici@domain.com".partition("@") # ('kullanici', '@', 'domain.com')</pre>
-            `
-          },
-          {
-            heading: '2. Metin Formatlama (f-string) ve Palindrom Kontrol Algoritması',
-            body: `
-              <p class="text-slate-300 mb-3">Tersten okunuşu kendisiyle aynı olan cümleleri kontrol ederken önce tüm harfler küçültülür ve boşluklar temizlenir:</p>
-              <pre class="p-4 rounded-xl bg-[#060a16] border border-white/10 font-mono text-xs sm:text-sm text-sky-300 overflow-x-auto leading-relaxed"># f-string ile biçimlendirme
-ad, yas, ort = "Ali", 25, 85.456
-print(f"Ad: {ad} | Ortalama: {ort:.2f} | Durum: {'Yetişkin' if yas >= 18 else 'Çocuk'}")
-
-# Palindrom Kontrolü ("ey edip adanada pide ye")
-cumle = input("Bir Cümle Giriniz: ")
-temiz = cumle.lower().replace(" ", "")
-if temiz == temiz[::-1]:
-    print("Palindromdur")
-else:
-    print("Palindrom Değil")</pre>
-            `
-          }
-        ]
+        fileUrl: 'notlar/alg-2.py',
+        topics: ['Immutable & Slicing', 'strip / split / join', 'find & replace', 'Palindrom Kontrolü']
       },
       {
         id: 'alg-103',
         code: 'ALG-103',
         category: 'algoritma',
+        type: 'py',
         title: 'Listeler, List Comprehension & Matrisler',
-        subtitle: 'Liste Metotları, Bellek Referansı (copy), Liste Kavrama (Sınav Kalıbı) ve 2B Matris Toplamı',
-        pages: 2,
+        subtitle: 'Liste Metotları, Bellek Referansı (copy), Liste Kavrama ve 2B Matris Toplamı',
+        badgeInfo: 'alg-3.py',
         date: 'Aralık 2026',
-        pdfUrl: '',
-        topics: ['append / pop / sort', 'Bellek Referansı & copy()', 'List Comprehension', '2B Matris Toplama'],
-        fallbackContent: [
-          {
-            heading: '1. Liste Metotları ve Bellek Referansı (Kopyalama Tuzakları)',
-            body: `
-              <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 mb-4">
-                <div class="text-xs font-mono text-amber-400 mb-1">SINAV UYARISI • REFERANS KOPYALAMA</div>
-                <p class="text-slate-200"><code>b = a</code> yazıldığında yeni bir liste oluşmaz; ikisi bellekte <strong>aynı adresi</strong> gösterir. <code>b</code> değiştiğinde <code>a</code> da değişir! Bağımsız kopya için mutlaka <code>c = a.copy()</code> kullanılmalıdır.</p>
-              </div>
-              <pre class="p-4 rounded-xl bg-[#060a16] border border-white/10 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"># Metotlar listeyi YERİNDE (in-place) değiştirir ve None döndürür!
-sayilar = [1, 2, 3]
-sayilar.append(4)         # Sona ekler -> [1, 2, 3, 4]
-sayilar.insert(1, 99)     # 1. indekse ekler -> [1, 99, 2, 3, 4]
-sayilar.extend([6, 7])    # Başka listeyi ekler
-sayilar.pop()             # Sondaki elemanı siler ve değerini döndürür
-sayilar.remove(99)        # Belirtilen değerin ilk geçtiği yeri siler
-
-# Bağımsız kopyalama
-a = [1, 2, 3]
-c = a.copy()              # a değişse bile c etkilenmez</pre>
-            `
-          },
-          {
-            heading: '2. List Comprehension (Liste Kavrama) ve 2 Boyutlu Matrisler',
-            body: `
-              <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 mb-4">
-                <div class="text-xs font-mono text-emerald-400 mb-1">SINAV KURALI • TEK SATIR LİSTE KAVRAMA</div>
-                <p class="text-slate-200">Sınavda <em>"Liste kavrama (List Comprehension) kullanarak yazınız"</em> denildiğinde klasik <code>for</code> döngüsü yerine mutlaka köşeli parantezli tek satır kalıbı yazılmalıdır.</p>
-              </div>
-              <pre class="p-4 rounded-xl bg-[#060a16] border border-white/10 font-mono text-xs sm:text-sm text-sky-300 overflow-x-auto leading-relaxed"># Koşullu List Comprehension (Tek sayıları negatif yap, çiftlerin karesini al)
-liste = [3, 4, 8, 5, 6]
-islem = [-x if x % 2 == 1 else x**2 for x in liste]  # [-3, 16, 64, -5, 36]
-
-# 2 Boyutlu İki Matrisin Eleman Eleman Toplamı (A + B)
-A = [[1, 2], [4, 3]]
-B = [[1, 4], [2, 5]]
-sonuc = []
-for i in range(len(A)):
-    satir = []
-    for j in range(len(A[0])):
-        satir.append(A[i][j] + B[i][j])
-    sonuc.append(satir)   # [[2, 6], [6, 8]]</pre>
-            `
-          }
-        ]
+        fileUrl: 'notlar/alg-3.py',
+        topics: ['append / pop / sort', 'Bellek Referansı & copy()', 'List Comprehension', '2B Matris Toplama']
       },
       {
         id: 'alg-104',
         code: 'ALG-104',
         category: 'algoritma',
+        type: 'py',
         title: 'Tuple, Set (Küme) ve Dictionary (Sözlük)',
-        subtitle: 'Unpacking, zip(), Küme İşlemleri (Union/Intersection), Sözlük Döngüleri ve Dict Comprehension',
-        pages: 2,
+        subtitle: 'Unpacking, zip(), Küme İşlemleri, Sözlük Döngüleri ve Dict Comprehension',
+        badgeInfo: 'alg-4.py',
         date: 'Aralık 2026',
-        pdfUrl: '',
-        topics: ['Tuple & Unpacking', 'Set Küme Operatörleri', 'Dictionary & get()', 'Dict Comprehension'],
-        fallbackContent: [
-          {
-            heading: '1. Tuple (Demet) ve Set (Küme) Veri Yapıları',
-            body: `
-              <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-4">
-                <li><strong>Tuple (Demet):</strong> Değiştirilemez (immutable) ve sıralıdır. Tek elemanlı demette virgül zorunludur: <code>tek = (5,)</code> (virgülsüz <code>(5)</code> tam sayı olur).</li>
-                <li><strong>Set (Küme):</strong> Benzersiz elemanlardan oluşur (tekrarları otomatik siler) ve sırasızdır (indeks yoktur).</li>
-              </ul>
-              <pre class="p-4 rounded-xl bg-[#060a16] border border-white/10 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"># Tuple Unpacking & zip() ile paralel toplama
-t1, t2 = (1, 2, 3), (4, 5, 6)
-toplam = tuple(a + b for a, b in zip(t1, t2))  # (5, 7, 9)
-
-# Set (Küme) Matematiksel İşlemleri
-set1, set2 = {1, 2, 3, 4, 5}, {4, 5, 6, 7, 8}
-birlesim  = set1 | set2   # union() -> {1, 2, 3, 4, 5, 6, 7, 8}
-kesisim   = set1 & set2   # intersection() -> {4, 5}
-fark      = set1 - set2   # difference() -> {1, 2, 3}
-sim_fark  = set1 ^ set2   # symmetric_difference() -> {1, 2, 3, 6, 7, 8}</pre>
-            `
-          },
-          {
-            heading: '2. Dictionary (Sözlük) ve Dictionary Comprehension (Sınav Kalıbı)',
-            body: `
-              <p class="text-slate-300 mb-3">Anahtar-Değer (<code>key: value</code>) çiftlerinden oluşur. Olmayan anahtarda hata almamak için <code>.get("anahtar", "varsayılan")</code> kullanılır.</p>
-              <pre class="p-4 rounded-xl bg-[#060a16] border border-white/10 font-mono text-xs sm:text-sm text-sky-300 overflow-x-auto leading-relaxed">ogrenciler = {"Ali": 85, "Ayşe": 92, "Mehmet": 78, "Zeynep": 95}
-
-# En yüksek puanlı öğrenciyi bulma
-en_yuksek = max(ogrenciler, key=ogrenciler.get)
-print(en_yuksek, ":", ogrenciler[en_yuksek])  # Zeynep : 95
-
-# Dictionary Comprehension (Sınavda çıkabilecek kalıp!)
-sozluk = {"ali": 25, "ayşe": 30, "mehmet": 20}
-buyuk_yas = {isim.title(): yas for isim, yas in sozluk.items() if yas > 25}
-# Çıktı: {'Ayşe': 30}
-
-# İki listeden zip() ile sözlük oluşturma
-isimler, yaslar = ["Ali", "Ayşe"], [25, 30]
-veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
-            `
-          }
-        ]
+        fileUrl: 'notlar/alg-4.py',
+        topics: ['Tuple & Unpacking', 'Set Küme Operatörleri', 'Dictionary & get()', 'Dict Comprehension']
       }
-      // YENİ BİR NOT EKLEMEK İSTEDİĞİNDE BURAYA YENİ OBJE EKLEYEBİLİRSİN
     ];
 
     // =========================================================================
@@ -1035,10 +854,11 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
       const matCount = NOTES_DATA.filter(n => n.category === 'matematik').length;
       const fizCount = NOTES_DATA.filter(n => n.category === 'fizik').length;
       const algCount = NOTES_DATA.filter(n => n.category === 'algoritma').length;
-      const totalPages = NOTES_DATA.reduce((sum, n) => sum + n.pages, 0);
+      const pdfCount = NOTES_DATA.filter(n => n.type === 'pdf').length;
 
       document.getElementById('stat-total-notes').textContent = NOTES_DATA.length;
-      document.getElementById('stat-total-pages').textContent = totalPages;
+      document.getElementById('stat-total-pages').textContent = pdfCount;
+      document.getElementById('stat-total-py').textContent = algCount;
       document.getElementById('count-all').textContent = NOTES_DATA.length;
       document.getElementById('count-mat').textContent = matCount;
       document.getElementById('count-fiz').textContent = fizCount;
@@ -1074,6 +894,8 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
         let catLabel = 'Matematik';
         let accentGradient = 'from-sky-500 to-blue-600 shadow-sky-500/20';
         let btnText = "PDF'i Görüntüle";
+        let statusIcon = 'lock';
+        let statusText = 'Korumalı PDF';
 
         if (note.category === 'fizik') {
           badgeColor = 'bg-purple-500/15 text-purple-300 border-purple-500/30';
@@ -1085,7 +907,9 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
           iconName = 'code-2';
           catLabel = 'Algoritma';
           accentGradient = 'from-emerald-500 to-teal-600 shadow-emerald-500/20';
-          btnText = 'Not & Kodu Aç';
+          btnText = 'Kodu Aç & Kopyala';
+          statusIcon = 'copy';
+          statusText = 'Açık Kaynak .py';
         }
 
         const card = document.createElement('div');
@@ -1098,8 +922,8 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
                 ${catLabel} • ${note.code}
               </span>
               <span class="inline-flex items-center gap-1 text-xs font-mono text-slate-400">
-                <i data-lucide="file-text" class="h-3.5 w-3.5 text-slate-500"></i>
-                ${note.pages} Sayfa
+                <i data-lucide="${note.type === 'py' ? 'file-code' : 'file-text'}" class="h-3.5 w-3.5 text-slate-500"></i>
+                ${note.badgeInfo}
               </span>
             </div>
 
@@ -1121,12 +945,12 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
 
           <div class="pt-3.5 sm:pt-4 border-t border-white/10 flex items-center justify-between gap-3">
             <div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
-              <i data-lucide="lock" class="h-3.5 w-3.5 text-emerald-400"></i>
-              <span>Muhammed Ziyade</span>
+              <i data-lucide="${statusIcon}" class="h-3.5 w-3.5 text-emerald-400"></i>
+              <span>${statusText}</span>
             </div>
 
             <button onclick="openNoteViewer('${note.id}')" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r ${accentGradient} hover:brightness-110 text-white text-xs font-semibold shadow-lg transition-all active:scale-95 cursor-pointer">
-              <i data-lucide="eye" class="h-4 w-4"></i>
+              <i data-lucide="${note.type === 'py' ? 'terminal' : 'eye'}" class="h-4 w-4"></i>
               <span>${btnText}</span>
             </button>
           </div>
@@ -1141,9 +965,9 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
           <div class="h-12 w-12 rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 mb-3">
             <i data-lucide="folder-plus" class="h-6 w-6"></i>
           </div>
-          <h3 class="font-display text-base font-bold text-white mb-1">Yeni Notlar Yakında Eklenecek</h3>
+          <h3 class="font-display text-base font-bold text-white mb-1">Yeni Notlar & Kodlar Yakında</h3>
           <p class="text-xs text-slate-400 max-w-xs leading-relaxed">
-            Dönem ilerledikçe <span class="text-sky-300 font-medium">Muhammed Ziyade</span> tarafından hazırlanan yeni Matematik, Fizik ve Algoritma fasikülleri eklenecektir.
+            Dönem ilerledikçe <span class="text-sky-300 font-medium">Muhammed Ziyade</span> tarafından hazırlanan yeni ders notları ve Python dosyaları eklenecektir.
           </p>
         `;
         grid.appendChild(comingSoonCard);
@@ -1170,10 +994,11 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
     }
 
     // =========================================================================
-    // 5. MOBİL & MASAÜSTÜ UYUMLU KORUMALI BELGE GÖRÜNTÜLEYİCİ
+    // 5. GÖRÜNTÜLEYİCİ MOTORU (PYTHON .PY OKUYUCU + KORUMALI PDF CANVAS)
     // =========================================================================
     const viewerModal = document.getElementById('viewer-modal');
     const protectedSheet = document.getElementById('protected-sheet');
+    const pythonCodeContainer = document.getElementById('python-code-container');
     const pdfCanvasContainer = document.getElementById('pdf-canvas-container');
     const builtInNoteContainer = document.getElementById('built-in-note-container');
     const pdfCanvas = document.getElementById('the-pdf-canvas');
@@ -1181,6 +1006,7 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
     const scrollArea = document.getElementById('viewer-scroll-area');
 
     let activeNote = null;
+    let activePythonRawCode = '';
     let pdfDoc = null;
     let currentPage = 1;
     let totalPages = 1;
@@ -1199,36 +1025,136 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
       }
     }
 
+    function renderPythonLines(codeText) {
+      const tbody = document.getElementById('py-code-table-body');
+      tbody.innerHTML = '';
+      const lines = codeText.replace(/\r\n/g, '\n').split('\n');
+      document.getElementById('py-line-count').textContent = `${lines.length} Satır • UTF-8 Python`;
+
+      lines.forEach((line, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/[0.03] transition-colors';
+
+        const tdNum = document.createElement('td');
+        tdNum.className = 'pr-4 py-0.5 text-right text-slate-600 select-none w-10 align-top border-r border-white/5';
+        tdNum.textContent = idx + 1;
+
+        const tdCode = document.createElement('td');
+        tdCode.className = 'pl-4 py-0.5 whitespace-pre selectable-code align-top';
+
+        const trimmed = line.trim();
+        if (trimmed.startsWith('#')) {
+          tdCode.classList.add('text-slate-400', 'italic');
+        } else if (trimmed.startsWith('def ') || trimmed.startsWith('class ') || trimmed.startsWith('return') || trimmed.startsWith('if ') || trimmed.startsWith('elif ') || trimmed.startsWith('else:') || trimmed.startsWith('for ') || trimmed.startsWith('while ')) {
+          tdCode.classList.add('text-sky-300');
+        } else {
+          tdCode.classList.add('text-emerald-300');
+        }
+        tdCode.textContent = line === '' ? ' ' : line;
+
+        tr.appendChild(tdNum);
+        tr.appendChild(tdCode);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function copyPythonCode() {
+      if (!activePythonRawCode) return;
+      navigator.clipboard.writeText(activePythonRawCode).then(() => {
+        const label = document.getElementById('copy-py-label');
+        const btn = document.getElementById('btn-copy-py');
+        label.textContent = 'Kopyalandı ✓';
+        btn.classList.add('bg-emerald-500/40', 'text-white');
+        setTimeout(() => {
+          label.textContent = 'Tüm Kodu Kopyala';
+          btn.classList.remove('bg-emerald-500/40', 'text-white');
+        }, 2000);
+      });
+    }
+
+    function downloadPythonFile() {
+      if (!activePythonRawCode || !activeNote) return;
+      const fileName = activeNote.fileUrl.split('/').pop() || 'kod.py';
+      const blob = new Blob([activePythonRawCode], { type: 'text/x-python;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
     async function openNoteViewer(noteId) {
       activeNote = NOTES_DATA.find(n => n.id === noteId);
       if (!activeNote) return;
 
+      viewerModal.classList.remove('hidden');
+      viewerModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      scrollArea.scrollTop = 0;
+
+      const badge = document.getElementById('viewer-badge');
+      document.getElementById('viewer-title').textContent = `${activeNote.code} — ${activeNote.title}`;
+
+      // --- DURUM 1: PYTHON (.PY) DOSYASI İSE ---
+      if (activeNote.type === 'py') {
+        isPythonViewerOpen = true;
+        badge.textContent = 'PYTHON (.PY)';
+        badge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
+        document.getElementById('viewer-subtitle-info').textContent = `Dosya: ${activeNote.fileUrl} • Kopyalayıp Python editörüne yapıştırabilirsiniz`;
+
+        document.getElementById('py-action-buttons').classList.remove('hidden');
+        document.getElementById('pdf-action-buttons').classList.add('hidden');
+        document.getElementById('mobile-bottom-bar').classList.add('hidden');
+
+        protectedSheet.classList.add('hidden');
+        pythonCodeContainer.classList.remove('hidden');
+
+        const fileName = activeNote.fileUrl.split('/').pop();
+        document.getElementById('py-filename-display').textContent = fileName;
+        document.getElementById('py-line-count').textContent = 'Dosya yükleniyor...';
+        document.getElementById('py-code-table-body').innerHTML = '';
+
+        try {
+          const response = await fetch(activeNote.fileUrl + '?t=' + Date.now());
+          if (!response.ok) throw new Error('Dosya bulunamadı');
+          activePythonRawCode = await response.text();
+          renderPythonLines(activePythonRawCode);
+        } catch (err) {
+          activePythonRawCode = `# HATA: '${activeNote.fileUrl}' dosyası GitHub'daki 'notlar/' klasöründe bulunamadı.\n# Lütfen Python dosyanızın adını '${fileName}' yapıp 'notlar/' klasörüne yükleyin.`;
+          renderPythonLines(activePythonRawCode);
+        }
+        return;
+      }
+
+      // --- DURUM 2: KORUMALI PDF DOSYASI İSE ---
+      isPythonViewerOpen = false;
       currentZoom = 1.0;
       currentPage = 1;
       updateZoomDisplay();
       populateWatermarks();
 
-      const badge = document.getElementById('viewer-badge');
+      document.getElementById('py-action-buttons').classList.add('hidden');
+      document.getElementById('pdf-action-buttons').classList.remove('hidden');
+      document.getElementById('mobile-bottom-bar').classList.remove('hidden');
+
+      pythonCodeContainer.classList.add('hidden');
+      protectedSheet.classList.remove('hidden');
+
       if (activeNote.category === 'matematik') {
         badge.textContent = 'MATEMATİK';
         badge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0';
-      } else if (activeNote.category === 'fizik') {
+      } else {
         badge.textContent = 'FİZİK';
         badge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-purple-500/20 text-purple-300 border border-purple-500/30 shrink-0';
-      } else {
-        badge.textContent = 'ALGORİTMA';
-        badge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
       }
-      
-      document.getElementById('viewer-title').textContent = `${activeNote.code} — ${activeNote.title}`;
+      document.getElementById('viewer-subtitle-info').textContent = 'Hazırlayan: Muhammed Ziyade • Korumalı PDF Görüntüleyici';
 
-      viewerModal.classList.remove('hidden');
-      viewerModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-
-      if (activeNote.pdfUrl && window.pdfjsLib) {
+      if (activeNote.fileUrl && window.pdfjsLib) {
         try {
-          const loadingTask = pdfjsLib.getDocument(activeNote.pdfUrl);
+          const loadingTask = pdfjsLib.getDocument(activeNote.fileUrl);
           pdfDoc = await loadingTask.promise;
           isRealPdfMode = true;
           totalPages = pdfDoc.numPages;
@@ -1246,7 +1172,7 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
       isRealPdfMode = false;
       pdfCanvasContainer.classList.add('hidden');
       builtInNoteContainer.classList.remove('hidden');
-      totalPages = activeNote.fallbackContent.length;
+      totalPages = activeNote.fallbackContent ? activeNote.fallbackContent.length : 1;
       renderBuiltInPage(1);
       updatePaginationUI();
     }
@@ -1259,6 +1185,7 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
       fileReader.onload = async function () {
         const typedarray = new Uint8Array(this.result);
         try {
+          isPythonViewerOpen = false;
           pdfDoc = await pdfjsLib.getDocument(typedarray).promise;
           isRealPdfMode = true;
           currentPage = 1;
@@ -1266,6 +1193,13 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
           currentZoom = 1.0;
           updateZoomDisplay();
           populateWatermarks();
+
+          document.getElementById('py-action-buttons').classList.add('hidden');
+          document.getElementById('pdf-action-buttons').classList.remove('hidden');
+          document.getElementById('mobile-bottom-bar').classList.remove('hidden');
+
+          pythonCodeContainer.classList.add('hidden');
+          protectedSheet.classList.remove('hidden');
 
           document.getElementById('viewer-badge').textContent = 'ÖZEL PDF';
           document.getElementById('viewer-title').textContent = file.name.replace('.pdf', '');
@@ -1301,7 +1235,7 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
     }
 
     function renderBuiltInPage(num) {
-      if (!activeNote) return;
+      if (!activeNote || !activeNote.fallbackContent) return;
       const pageObj = activeNote.fallbackContent[num - 1] || activeNote.fallbackContent[0];
       document.getElementById('sheet-course-code').textContent = `${activeNote.code} • ${activeNote.category.toUpperCase()} ARŞİVİ`;
       document.getElementById('sheet-heading').textContent = activeNote.title;
@@ -1322,7 +1256,7 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
     }
 
     async function prevPage() {
-      if (currentPage <= 1) return;
+      if (isPythonViewerOpen || currentPage <= 1) return;
       currentPage--;
       if (isRealPdfMode) await renderPdfPage(currentPage);
       else renderBuiltInPage(currentPage);
@@ -1331,7 +1265,7 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
     }
 
     async function nextPage() {
-      if (currentPage >= totalPages) return;
+      if (isPythonViewerOpen || currentPage >= totalPages) return;
       currentPage++;
       if (isRealPdfMode) await renderPdfPage(currentPage);
       else renderBuiltInPage(currentPage);
@@ -1340,6 +1274,7 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
     }
 
     function changeZoom(delta) {
+      if (isPythonViewerOpen) return;
       currentZoom = Math.min(1.85, Math.max(0.7, +(currentZoom + delta).toFixed(2)));
       updateZoomDisplay();
     }
@@ -1354,15 +1289,17 @@ veri = {isim: yas for isim, yas in zip(isimler, yaslar)}</pre>
       viewerModal.classList.add('hidden');
       viewerModal.classList.remove('flex');
       document.body.style.overflow = '';
+      isPythonViewerOpen = false;
     }
 
-    // Telefonda Parmağını Sağa/Sola Kaydırarak Sayfa Geçişi (Swipe)
+    // Telefonda Parmağını Sağa/Sola Kaydırarak Sayfa Geçişi (Sadece PDF modunda)
     let touchStartX = 0;
     scrollArea.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
 
     scrollArea.addEventListener('touchend', (e) => {
+      if (isPythonViewerOpen) return;
       const diffX = e.changedTouches[0].screenX - touchStartX;
       if (Math.abs(diffX) > 65 && currentZoom <= 1.05) {
         if (diffX < 0) nextPage();
