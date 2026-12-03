@@ -327,7 +327,7 @@
                 <div class="text-[11px] sm:text-xs text-slate-400">Aktif Fasikül</div>
               </div>
               <div class="rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/10 p-3 sm:p-3.5 text-center sm:text-left">
-                <div id="stat-total-pages" class="font-display text-xl sm:text-2xl font-bold text-sky-400">55</div>
+                <div id="stat-total-pages" class="font-display text-xl sm:text-2xl font-bold text-sky-400">48</div>
                 <div class="text-[11px] sm:text-xs text-slate-400">Toplam Sayfa</div>
               </div>
               <div class="rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/10 p-3 sm:p-3.5 text-center sm:text-left">
@@ -366,7 +366,7 @@
               </div>
             </div>
             <div class="mt-3.5 pt-3 border-t border-white/10 text-[11px] font-mono text-center text-slate-500">
-              Mobil & Masaüstü Canvas Motoru v3.3
+              Mobil & Masaüstü Canvas Motoru v3.4
             </div>
           </div>
         </div>
@@ -526,7 +526,7 @@
 
           <div class="mt-8 sm:mt-12 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-slate-400">
             <span>© Muhammed Ziyade — Başkasına devredilemez / kaynak gösterilmeden paylaşılamaz</span>
-            <span id="sheet-footer-page" class="text-sky-400 font-bold">Sayfa 1 / 5</span>
+            <span id="sheet-footer-page" class="text-sky-400 font-bold">Sayfa 1 / 2</span>
           </div>
         </div>
 
@@ -654,7 +654,7 @@
     // 3. DERS NOTLARI VERİTABANI — YENİ NOTLARI SADECE BURAYA EKLE!
     // =========================================================================
     const NOTES_DATA = [
-      // --- MATEMATİK ---
+      // --- MATEMATİK (PDF Dosyaları: notlar/ klasöründe) ---
       {
         id: 'mat-101',
         code: 'MAT-101',
@@ -763,7 +763,7 @@
         ]
       },
 
-      // --- FİZİK ---
+      // --- FİZİK (PDF Dosyaları: notlar/ klasöründe) ---
       {
         id: 'fiz-101',
         code: 'FİZ-101',
@@ -811,16 +811,16 @@
         ]
       },
 
-      // --- ALGORİTMA ---
+      // --- ALGORİTMA (Doğrudan Yerleşik Kod Görünümü — PDF Gerektirmez) ---
       {
         id: 'alg-101',
         code: 'ALG-101',
         category: 'algoritma',
         title: 'Fonksiyonlar, *args ve Lambda',
         subtitle: 'def Tanımı, return Mantığı, Varsayılan Parametreler, *args ve Tek Satır Lambda',
-        pages: 3,
+        pages: 2,
         date: 'Aralık 2026',
-        pdfUrl: 'notlar/alg-1-fonksiyonlar.pdf',
+        pdfUrl: '',
         topics: ['def & return', 'Varsayılan Parametre', '*args Esnek Argüman', 'lambda & filter'],
         fallbackContent: [
           {
@@ -871,9 +871,9 @@ ciftler = list(filter(lambda x: x % 2 == 0, sayilar))  # [2, 4]</pre>
         category: 'algoritma',
         title: 'String (Metin) İşlemleri & Palindrom',
         subtitle: 'İndeksleme, Dilimleme (Slicing), String Metotları, Formatlama ve Palindrom Algoritması',
-        pages: 4,
+        pages: 2,
         date: 'Aralık 2026',
-        pdfUrl: 'notlar/alg-2-stringler.pdf',
+        pdfUrl: '',
         topics: ['Immutable & Slicing', 'strip / split / join', 'find & replace', 'Palindrom Kontrolü'],
         fallbackContent: [
           {
@@ -921,9 +921,9 @@ else:
         category: 'algoritma',
         title: 'Listeler, List Comprehension & Matrisler',
         subtitle: 'Liste Metotları, Bellek Referansı (copy), Liste Kavrama (Sınav Kalıbı) ve 2B Matris Toplamı',
-        pages: 4,
+        pages: 2,
         date: 'Aralık 2026',
-        pdfUrl: 'notlar/alg-3-listeler-matris.pdf',
+        pdfUrl: '',
         topics: ['append / pop / sort', 'Bellek Referansı & copy()', 'List Comprehension', '2B Matris Toplama'],
         fallbackContent: [
           {
@@ -976,9 +976,9 @@ for i in range(len(A)):
         category: 'algoritma',
         title: 'Tuple, Set (Küme) ve Dictionary (Sözlük)',
         subtitle: 'Unpacking, zip(), Küme İşlemleri (Union/Intersection), Sözlük Döngüleri ve Dict Comprehension',
-        pages: 4,
+        pages: 2,
         date: 'Aralık 2026',
-        pdfUrl: 'notlar/alg-4-tuple-set-dict.pdf',
+        pdfUrl: '',
         topics: ['Tuple & Unpacking', 'Set Küme Operatörleri', 'Dictionary & get()', 'Dict Comprehension'],
         fallbackContent: [
           {
